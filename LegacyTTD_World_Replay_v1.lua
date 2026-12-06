@@ -1,0 +1,408 @@
+-- Legacy TTD World Replay v1 | native UI input, recorded XYZ, live viewport.
+-- No guessed server commands, no hooks, no recorded screen pixels.
+-- Use only where automation is permitted. Not tested in Roblox/Delta.
+-- Record contains no slots, no ground surface ray and no map label.
+-- Set four distinct slots and verify map before starting. SOLO only.
+local HttpService=game:GetService("HttpService")
+local actions=HttpService:JSONDecode([==[[{"Kind":"Place","Key":"T1","Name":"PumpkinFarmer","Pos":[-75.27851867675781,13.128976821899414,-320.2524108886719],"Wave":1,"Time":7.500009475974366,"CostEstimate":200},{"Kind":"Place","Key":"T2","Name":"PumpkinFarmer","Pos":[-76.10868835449219,13.128969192504883,-335.82598876953125],"Wave":2,"Time":18.455869940982666,"CostEstimate":200},{"Kind":"Place","Key":"T3","Name":"PumpkinFarmer","Pos":[-60.9339714050293,13.128976821899414,-233.85629272460938],"Wave":3,"Time":36.28276503802044,"CostEstimate":200},{"Kind":"Place","Key":"T4","Name":"PumpkinFarmer","Pos":[-43.29868698120117,13.128973007202148,-184.49716186523438],"Wave":3,"Time":40.61590722401161,"CostEstimate":200},{"Kind":"Place","Key":"T5","Name":"PumpkinFarmer","Pos":[-57.15621566772461,13.128976821899414,-302.3467102050781],"Wave":4,"Time":56.364952062023804,"CostEstimate":200},{"Kind":"Place","Key":"T6","Name":"ScientistTVMan","Pos":[-110.73404693603516,13.39871883392334,-299.9179992675781],"Wave":4,"Time":62.56451117398683,"CostEstimate":200},{"Kind":"Upgrade","Key":"T6","Name":"ScientistTVMan","Pos":[-110.73404693603516,13.39871883392334,-299.9179992675781],"Wave":5,"Time":77.55676168901846,"FromLevel":1,"Level":2},{"Kind":"Upgrade","Key":"T1","Name":"PumpkinFarmer","Pos":[-75.27851867675781,13.128976821899414,-320.2524108886719],"Wave":5,"Time":79.94923450099304,"FromLevel":1,"Level":2},{"Kind":"Upgrade","Key":"T2","Name":"PumpkinFarmer","Pos":[-76.10868835449219,13.128969192504883,-335.82598876953125],"Wave":5,"Time":81.31081345799612,"FromLevel":1,"Level":2},{"Kind":"Upgrade","Key":"T5","Name":"PumpkinFarmer","Pos":[-57.15621566772461,13.128976821899414,-302.3467102050781],"Wave":6,"Time":99.65467006602557,"FromLevel":1,"Level":2},{"Kind":"Upgrade","Key":"T3","Name":"PumpkinFarmer","Pos":[-60.9339714050293,13.128976821899414,-233.85629272460938],"Wave":6,"Time":102.08392444002675,"FromLevel":1,"Level":2},{"Kind":"Upgrade","Key":"T4","Name":"PumpkinFarmer","Pos":[-43.29868698120117,13.128973007202148,-184.49716186523438],"Wave":6,"Time":107.41443537600571,"FromLevel":1,"Level":2},{"Kind":"Upgrade","Key":"T6","Name":"ScientistTVMan","Pos":[-110.73404693603516,13.39871883392334,-299.9179992675781],"Wave":7,"Time":119.50021427700995,"FromLevel":2,"Level":3},{"Kind":"Upgrade","Key":"T1","Name":"PumpkinFarmer","Pos":[-75.27851867675781,13.128976821899414,-320.2524108886719],"Wave":7,"Time":126.535354327003,"FromLevel":2,"Level":3},{"Kind":"Upgrade","Key":"T2","Name":"PumpkinFarmer","Pos":[-76.10868835449219,13.128969192504883,-335.82598876953125],"Wave":8,"Time":138.83798963401932,"FromLevel":2,"Level":3},{"Kind":"Upgrade","Key":"T5","Name":"PumpkinFarmer","Pos":[-57.15621566772461,13.128976821899414,-302.3467102050781],"Wave":8,"Time":154.74630343000172,"FromLevel":2,"Level":3},{"Kind":"Upgrade","Key":"T3","Name":"PumpkinFarmer","Pos":[-60.9339714050293,13.128976821899414,-233.85629272460938],"Wave":9,"Time":158.76516525202896,"FromLevel":2,"Level":3},{"Kind":"Upgrade","Key":"T4","Name":"PumpkinFarmer","Pos":[-43.29868698120117,13.128973007202148,-184.49716186523438],"Wave":9,"Time":162.0369631149806,"FromLevel":2,"Level":3},{"Kind":"Upgrade","Key":"T6","Name":"ScientistTVMan","Pos":[-110.73404693603516,13.39871883392334,-299.9179992675781],"Wave":10,"Time":180.17765909800073,"FromLevel":3,"Level":4},{"Kind":"Upgrade","Key":"T1","Name":"PumpkinFarmer","Pos":[-75.27851867675781,13.128976821899414,-320.2524108886719],"Wave":10,"Time":183.99420097097754,"FromLevel":3,"Level":4},{"Kind":"Upgrade","Key":"T6","Name":"ScientistTVMan","Pos":[-110.73404693603516,13.39871883392334,-299.9179992675781],"Wave":11,"Time":199.26040982000995,"FromLevel":4,"Level":5},{"Kind":"Upgrade","Key":"T1","Name":"PumpkinFarmer","Pos":[-75.27851867675781,13.128976821899414,-320.2524108886719],"Wave":12,"Time":219.40955944702728,"FromLevel":4,"Level":5},{"Kind":"Upgrade","Key":"T2","Name":"PumpkinFarmer","Pos":[-76.10868835449219,13.128969192504883,-335.82598876953125],"Wave":13,"Time":239.4306889710133,"FromLevel":3,"Level":4},{"Kind":"Upgrade","Key":"T5","Name":"PumpkinFarmer","Pos":[-57.15621566772461,13.128976821899414,-302.3467102050781],"Wave":13,"Time":250.1638608420035,"FromLevel":3,"Level":4},{"Kind":"Upgrade","Key":"T2","Name":"PumpkinFarmer","Pos":[-76.10868835449219,13.128969192504883,-335.82598876953125],"Wave":14,"Time":259.6768751090276,"FromLevel":4,"Level":5},{"Kind":"Upgrade","Key":"T6","Name":"ScientistTVMan","Pos":[-110.73404693603516,13.39871883392334,-299.9179992675781],"Wave":15,"Time":290.0300772850169,"FromLevel":5,"Level":6},{"Kind":"Upgrade","Key":"T5","Name":"PumpkinFarmer","Pos":[-57.15621566772461,13.128976821899414,-302.3467102050781],"Wave":16,"Time":312.1608742559911,"FromLevel":4,"Level":5},{"Kind":"Upgrade","Key":"T3","Name":"PumpkinFarmer","Pos":[-60.9339714050293,13.128976821899414,-233.85629272460938],"Wave":16,"Time":316.44905987899983,"FromLevel":3,"Level":4},{"Kind":"Upgrade","Key":"T3","Name":"PumpkinFarmer","Pos":[-60.9339714050293,13.128976821899414,-233.85629272460938],"Wave":17,"Time":324.1699036260252,"FromLevel":4,"Level":5},{"Kind":"Upgrade","Key":"T4","Name":"PumpkinFarmer","Pos":[-43.29868698120117,13.128973007202148,-184.49716186523438],"Wave":17,"Time":326.26144789601676,"FromLevel":3,"Level":4},{"Kind":"Upgrade","Key":"T4","Name":"PumpkinFarmer","Pos":[-43.29868698120117,13.128973007202148,-184.49716186523438],"Wave":17,"Time":337.0492167979828,"FromLevel":4,"Level":5},{"Kind":"Place","Key":"T7","Name":"UpgradedTitanCameraman","Pos":[-92.9710693359375,19.116941452026367,-278.9793395996094],"Wave":19,"Time":364.27142564201495,"CostEstimate":1500},{"Kind":"Upgrade","Key":"T7","Name":"UpgradedTitanCameraman","Pos":[-92.9710693359375,19.116941452026367,-278.9793395996094],"Wave":19,"Time":366.1779755370226,"FromLevel":1,"Level":2},{"Kind":"Upgrade","Key":"T7","Name":"UpgradedTitanCameraman","Pos":[-92.9710693359375,19.116941452026367,-278.9793395996094],"Wave":19,"Time":373.55838626401965,"FromLevel":2,"Level":3},{"Kind":"Place","Key":"T8","Name":"MedicCameraman","Pos":[-89.4378662109375,13.127859115600586,-282.9404602050781],"Wave":19,"Time":378.9051527720294,"CostEstimate":300},{"Kind":"Upgrade","Key":"T8","Name":"MedicCameraman","Pos":[-89.4378662109375,13.127859115600586,-282.9404602050781],"Wave":20,"Time":380.29539048002334,"FromLevel":1,"Level":2},{"Kind":"Upgrade","Key":"T8","Name":"MedicCameraman","Pos":[-89.4378662109375,13.127859115600586,-282.9404602050781],"Wave":20,"Time":380.80703594797524,"FromLevel":2,"Level":3},{"Kind":"Upgrade","Key":"T7","Name":"UpgradedTitanCameraman","Pos":[-92.9710693359375,19.116941452026367,-278.9793395996094],"Wave":21,"Time":401.6533728680224,"FromLevel":3,"Level":4},{"Kind":"Upgrade","Key":"T7","Name":"UpgradedTitanCameraman","Pos":[-92.9710693359375,19.116941452026367,-278.9793395996094],"Wave":23,"Time":440.9824772279826,"FromLevel":4,"Level":5},{"Kind":"Upgrade","Key":"T6","Name":"ScientistTVMan","Pos":[-110.73404693603516,13.39871883392334,-299.9179992675781],"Wave":24,"Time":473.57993028801866,"FromLevel":6,"Level":7},{"Kind":"Upgrade","Key":"T7","Name":"UpgradedTitanCameraman","Pos":[-92.9710693359375,19.116941452026367,-278.9793395996094],"Wave":27,"Time":527.7434531840263,"FromLevel":5,"Level":6},{"Kind":"Place","Key":"T9","Name":"UpgradedTitanCameraman","Pos":[-92.98621368408203,19.116939544677734,-294.22039794921875],"Wave":27,"Time":540.5555241170223,"CostEstimate":1500},{"Kind":"Upgrade","Key":"T9","Name":"UpgradedTitanCameraman","Pos":[-92.98621368408203,19.116939544677734,-294.22039794921875],"Wave":28,"Time":541.8062488560099,"FromLevel":1,"Level":2},{"Kind":"Upgrade","Key":"T9","Name":"UpgradedTitanCameraman","Pos":[-92.98621368408203,19.116939544677734,-294.22039794921875],"Wave":28,"Time":542.5101953140111,"FromLevel":2,"Level":3},{"Kind":"Upgrade","Key":"T8","Name":"MedicCameraman","Pos":[-89.4378662109375,13.127859115600586,-282.9404602050781],"Wave":28,"Time":559.7149727549986,"FromLevel":3,"Level":4},{"Kind":"Upgrade","Key":"T9","Name":"UpgradedTitanCameraman","Pos":[-92.98621368408203,19.116939544677734,-294.22039794921875],"Wave":29,"Time":576.4574373840005,"FromLevel":3,"Level":4},{"Kind":"Upgrade","Key":"T9","Name":"UpgradedTitanCameraman","Pos":[-92.98621368408203,19.116939544677734,-294.22039794921875],"Wave":31,"Time":603.0331185199902,"FromLevel":4,"Level":5},{"Kind":"Upgrade","Key":"T9","Name":"UpgradedTitanCameraman","Pos":[-92.98621368408203,19.116939544677734,-294.22039794921875],"Wave":33,"Time":653.4911981360056,"FromLevel":5,"Level":6},{"Kind":"Place","Key":"T10","Name":"UpgradedTitanCameraman","Pos":[-89.57887268066406,19.116943359375,-307.957275390625],"Wave":34,"Time":667.2615484429989,"CostEstimate":1500},{"Kind":"Upgrade","Key":"T10","Name":"UpgradedTitanCameraman","Pos":[-89.57887268066406,19.116943359375,-307.957275390625],"Wave":34,"Time":668.5856220889837,"FromLevel":1,"Level":2},{"Kind":"Upgrade","Key":"T10","Name":"UpgradedTitanCameraman","Pos":[-89.57887268066406,19.116943359375,-307.957275390625],"Wave":34,"Time":671.8232609939878,"FromLevel":2,"Level":3},{"Kind":"Upgrade","Key":"T10","Name":"UpgradedTitanCameraman","Pos":[-89.57887268066406,19.116943359375,-307.957275390625],"Wave":35,"Time":688.8812224980211,"FromLevel":3,"Level":4},{"Kind":"Upgrade","Key":"T10","Name":"UpgradedTitanCameraman","Pos":[-89.57887268066406,19.116943359375,-307.957275390625],"Wave":37,"Time":723.9789974319865,"FromLevel":4,"Level":5},{"Kind":"Upgrade","Key":"T10","Name":"UpgradedTitanCameraman","Pos":[-89.57887268066406,19.116943359375,-307.957275390625],"Wave":38,"Time":762.8094030939974,"FromLevel":5,"Level":6},{"Kind":"Place","Key":"T11","Name":"MedicCameraman","Pos":[-86.55386352539062,13.127862930297852,-298.62677001953125],"Wave":39,"Time":765.3783516350086,"CostEstimate":300},{"Kind":"Upgrade","Key":"T11","Name":"MedicCameraman","Pos":[-86.55386352539062,13.127862930297852,-298.62677001953125],"Wave":39,"Time":766.7407362179947,"FromLevel":1,"Level":2},{"Kind":"Upgrade","Key":"T11","Name":"MedicCameraman","Pos":[-86.55386352539062,13.127862930297852,-298.62677001953125],"Wave":39,"Time":767.2713183009764,"FromLevel":2,"Level":3},{"Kind":"Upgrade","Key":"T11","Name":"MedicCameraman","Pos":[-86.55386352539062,13.127862930297852,-298.62677001953125],"Wave":39,"Time":781.7682889730204,"FromLevel":3,"Level":4},{"Kind":"Place","Key":"T12","Name":"UpgradedTitanCameraman","Pos":[-72.55491638183594,19.116943359375,-297.4478454589844],"Wave":40,"Time":788.8764177199919,"CostEstimate":1500},{"Kind":"Upgrade","Key":"T12","Name":"UpgradedTitanCameraman","Pos":[-72.55491638183594,19.116943359375,-297.4478454589844],"Wave":40,"Time":790.1167680840008,"FromLevel":1,"Level":2},{"Kind":"Upgrade","Key":"T12","Name":"UpgradedTitanCameraman","Pos":[-72.55491638183594,19.116943359375,-297.4478454589844],"Wave":41,"Time":807.6298872960033,"FromLevel":2,"Level":3},{"Kind":"Upgrade","Key":"T12","Name":"UpgradedTitanCameraman","Pos":[-72.55491638183594,19.116943359375,-297.4478454589844],"Wave":41,"Time":820.4096246869885,"FromLevel":3,"Level":4},{"Kind":"Upgrade","Key":"T12","Name":"UpgradedTitanCameraman","Pos":[-72.55491638183594,19.116943359375,-297.4478454589844],"Wave":43,"Time":846.6489585830132,"FromLevel":4,"Level":5},{"Kind":"Upgrade","Key":"T12","Name":"UpgradedTitanCameraman","Pos":[-72.55491638183594,19.116943359375,-297.4478454589844],"Wave":44,"Time":880.3121719040209,"FromLevel":5,"Level":6},{"Kind":"Place","Key":"T13","Name":"UpgradedTitanCameraman","Pos":[-101.28736877441406,19.116943359375,-258.2791748046875],"Wave":46,"Time":917.395223243977,"CostEstimate":1500},{"Kind":"Upgrade","Key":"T13","Name":"UpgradedTitanCameraman","Pos":[-101.28736877441406,19.116943359375,-258.2791748046875],"Wave":46,"Time":919.3965990759898,"FromLevel":1,"Level":2},{"Kind":"Upgrade","Key":"T13","Name":"UpgradedTitanCameraman","Pos":[-101.28736877441406,19.116943359375,-258.2791748046875],"Wave":46,"Time":919.9456325659994,"FromLevel":2,"Level":3},{"Kind":"Upgrade","Key":"T13","Name":"UpgradedTitanCameraman","Pos":[-101.28736877441406,19.116943359375,-258.2791748046875],"Wave":46,"Time":921.0236776170204,"FromLevel":3,"Level":4},{"Kind":"Upgrade","Key":"T13","Name":"UpgradedTitanCameraman","Pos":[-101.28736877441406,19.116943359375,-258.2791748046875],"Wave":47,"Time":940.1962616199744,"FromLevel":4,"Level":5},{"Kind":"Upgrade","Key":"T13","Name":"UpgradedTitanCameraman","Pos":[-101.28736877441406,19.116943359375,-258.2791748046875],"Wave":49,"Time":967.5896291619865,"FromLevel":5,"Level":6},{"Kind":"Place","Key":"T14","Name":"UpgradedTitanCameraman","Pos":[-104.39833068847656,19.116939544677734,-307.42156982421875],"Wave":50,"Time":1006.8033580530318,"CostEstimate":1500},{"Kind":"Upgrade","Key":"T14","Name":"UpgradedTitanCameraman","Pos":[-104.39833068847656,19.116939544677734,-307.42156982421875],"Wave":50,"Time":1009.2974872710183,"FromLevel":1,"Level":2},{"Kind":"Upgrade","Key":"T14","Name":"UpgradedTitanCameraman","Pos":[-104.39833068847656,19.116939544677734,-307.42156982421875],"Wave":50,"Time":1009.4983845630195,"FromLevel":2,"Level":3},{"Kind":"Upgrade","Key":"T14","Name":"UpgradedTitanCameraman","Pos":[-104.39833068847656,19.116939544677734,-307.42156982421875],"Wave":50,"Time":1009.4983845630195,"FromLevel":3,"Level":4},{"Kind":"Upgrade","Key":"T14","Name":"UpgradedTitanCameraman","Pos":[-104.39833068847656,19.116939544677734,-307.42156982421875],"Wave":50,"Time":1027.463878931012,"FromLevel":4,"Level":5},{"Kind":"Upgrade","Key":"T14","Name":"UpgradedTitanCameraman","Pos":[-104.39833068847656,19.116939544677734,-307.42156982421875],"Wave":50,"Time":1067.1030139679788,"FromLevel":5,"Level":6}]]==])
+local PLACE_ID=131703399727686
+if game.PlaceId~=PLACE_ID then warn("[WORLD] Enter the recorded match place first; no teleport attempted") return end
+local Players=game:GetService("Players")
+local UIS=game:GetService("UserInputService")
+local RunService=game:GetService("RunService")
+local player=Players.LocalPlayer
+local pg=player:WaitForChild("PlayerGui")
+local VIM
+pcall(function() VIM=game:GetService("VirtualInputManager") end)
+if not VIM then warn("[WORLD] Native input unavailable (VirtualInputManager)") return end
+local old=pg:FindFirstChild("LegacyWorldReplayV1")
+if old then warn("[WORLD] Already running; use existing panel") return end
+local names={"PumpkinFarmer","ScientistTVMan","UpgradedTitanCameraman","MedicCameraman"}
+local slot={}
+local file="LegacyWorldReplay_slots_v1.json"
+local function validSlots()
+    local seen={}
+    for _,n in ipairs(names) do local v=slot[n]; if type(v)~="number" or v%1~=0 or v<1 or v>5 or seen[v] then return false end; seen[v]=true end
+    return true
+end
+if type(readfile)=="function" then pcall(function() slot=HttpService:JSONDecode(readfile(file)) end) end
+if type(slot)~="table" then slot={} end
+local gui=Instance.new("ScreenGui"); gui.Name="LegacyWorldReplayV1"; gui.ResetOnSpawn=false; gui.IgnoreGuiInset=true; gui.Parent=pg
+local panel=Instance.new("Frame",gui); panel.Size=UDim2.fromOffset(248,246); panel.Position=UDim2.new(1,-8,0,45); panel.AnchorPoint=Vector2.new(1,0); panel.BackgroundColor3=Color3.fromRGB(20,24,39); panel.BorderSizePixel=0
+local scale=Instance.new("UIScale",panel)
+local corner=Instance.new("UICorner",panel); corner.CornerRadius=UDim.new(0,8)
+local function label(text,y,h)
+    local l=Instance.new("TextLabel",panel); l.Size=UDim2.new(1,-12,0,h); l.Position=UDim2.fromOffset(6,y); l.BackgroundTransparency=1; l.TextColor3=Color3.fromRGB(235,240,255); l.TextSize=12; l.TextWrapped=true; l.Text=text; return l
+end
+local function button(text,x,y,w)
+    local b=Instance.new("TextButton",panel); b.Size=UDim2.fromOffset(w,27); b.Position=UDim2.fromOffset(x,y); b.Text=text; b.TextColor3=Color3.new(1,1,1); b.TextSize=12; b.BackgroundColor3=Color3.fromRGB(60,73,125); b.BorderSizePixel=0; Instance.new("UICorner",b).CornerRadius=UDim.new(0,5); return b
+end
+label("LEGACY WORLD REPLAY | 76 actions",4,22)
+local status=label("Set actual hotbar slots; SOLO, correct map",28,32)
+local stopped=true; local running=false; local armed=false; local replayEnabled=true; local logLines={}; local roundCount=0
+local function log(s)
+    local text=string.format("[WORLD %.2f] %s",os.clock(),tostring(s)); print(text); logLines[#logLines+1]=text
+    if #logLines>3000 then table.remove(logLines,1) end
+    if status.Parent then status.Text=tostring(s) end
+end
+local slotButtons={}
+for i,n in ipairs(names) do
+    local b=button(n..": "..tostring(slot[n] or "?"),6,62+(i-1)*29,236); slotButtons[n]=b
+    b.Activated:Connect(function()
+        if running or armed then return end
+        local v=tonumber(slot[n]) or 0; slot[n]=(v%5)+1; b.Text=n..": "..slot[n]
+    end)
+end
+local start=button("START / ARM",6,180,115)
+local stop=button("STOP",127,180,115)
+local copy=button("COPY LOGS",6,211,115)
+local toggle=button("REPLAY: ON",127,211,115)
+copy.Activated:Connect(function() if type(setclipboard)=="function" then pcall(setclipboard,table.concat(logLines,"\n")) end end)
+toggle.Activated:Connect(function() replayEnabled=not replayEnabled; toggle.Text=replayEnabled and "REPLAY: ON" or "REPLAY: OFF" end)
+local function norm(v) return tostring(v or ""):lower():gsub("<[^>]*>",""):gsub("[^%w]","") end
+local function txt(n) return (n:IsA("TextLabel") or n:IsA("TextButton")) and n.Text or "" end
+local function visible(n)
+    if not n or not n:IsDescendantOf(pg) then return false end
+    while n and n~=pg do
+        if n:IsA("GuiObject") and not n.Visible then return false end
+        if n:IsA("LayerCollector") and not n.Enabled then return false end
+        n=n.Parent
+    end
+    return true
+end
+local function midpoint(n) return n.AbsolutePosition+n.AbsoluteSize/2 end
+local function onScreen(n)
+    if not n:IsA("GuiObject") or not visible(n) then return false end
+    local camera=workspace.CurrentCamera; if not camera then return false end
+    local p=midpoint(n); local v=camera.ViewportSize
+    return n.AbsoluteSize.X>1 and n.AbsoluteSize.Y>1 and p.X>2 and p.Y>2 and p.X<v.X-2 and p.Y<v.Y-2
+end
+local function parseMoney(t)
+    local v,s=tostring(t):gsub("%s",""):match("%$([%d,%.]+)([kKmMbB]?)")
+    if not v then return nil end
+    local n=tonumber((v:gsub(",",""))); if not n then return nil end
+    return math.floor(n*(({k=1e3,m=1e6,b=1e9})[s:lower()] or 1)+.5)
+end
+local function cash()
+    local match=pg:FindFirstChild("Match"); local f=match and match:FindFirstChild("MoneyFrame"); local n=f and f:FindFirstChild("GameMoney")
+    if n and visible(n) then return parseMoney(txt(n)) or tonumber((txt(n):gsub("[%s,$]",""))) end
+end
+local function wave()
+    local match=pg:FindFirstChild("Match"); if not match then return end
+    local found
+    for _,n in ipairs(match:GetDescendants()) do
+        if visible(n) then
+            local raw=txt(n); local v=tonumber(raw:lower():match("^%s*wave%s*:?%s*(%d+)"))
+            if not v and ({wave=true,wavetext=true,wavelabel=true,wavenumber=true,currentwave=true})[norm(n.Name)] then v=tonumber(raw:match("^%s*(%d+)%s*$") or raw:match("^%s*(%d+)%s*/%s*%d+%s*$")) end
+            if v then if found and found~=v then return nil end; found=v end
+        end
+    end
+    return found
+end
+local function resultButton()
+    local match=pg:FindFirstChild("Match"); local f=match and match:FindFirstChild("MatchFinish"); local root=f and f:FindFirstChild("MatchFinishFrame")
+    if not root or not visible(root) then return nil,false end
+    local options=root:FindFirstChild("EndOptions"); local play=options and options:FindFirstChild("PlayAgain"); local bf=play and play:FindFirstChild("ButtonFrame"); local b=bf and bf:FindFirstChild("PlayAgainButton")
+    return b and b:IsA("GuiButton") and onScreen(b) and b or nil,true
+end
+local function active() local _,done=resultButton(); return not stopped and gui.Parent~=nil and not done end
+local function waitFor(sec,fn,ignoreStop)
+    local untilAt=os.clock()+sec
+    repeat
+        if not ignoreStop and not active() then return nil end
+        local a,b=fn(); if a then return a,b end
+        task.wait(.12)
+    until os.clock()>=untilAt
+end
+local function tap(x,y,method)
+    local c=workspace.CurrentCamera; if not c then return false end
+    local v=c.ViewportSize; x=math.floor(x+.5); y=math.floor(y+.5)
+    if x<2 or y<2 or x>v.X-2 or y>v.Y-2 then return false end
+    local touch=method=="TOUCH"
+    local ok,err=pcall(function()
+        if touch then VIM:SendTouchEvent(1,0,x,y); task.wait(.12); VIM:SendTouchEvent(1,2,x,y)
+        else VIM:SendMouseMoveEvent(x,y,game); task.wait(.07); VIM:SendMouseButtonEvent(x,y,0,true,game,0); task.wait(.10); VIM:SendMouseButtonEvent(x,y,0,false,game,0) end
+    end)
+    if not ok then
+        pcall(function() if touch then VIM:SendTouchEvent(1,2,x,y) else VIM:SendMouseButtonEvent(x,y,0,false,game,0) end end)
+        log("INPUT ERROR | "..tostring(err))
+    end
+    return ok
+end
+local function tapButton(b,method)
+    if not b or not b:IsA("GuiButton") or not onScreen(b) then return false end
+    local p=midpoint(b); return tap(p.X,p.Y,method or (UIS.TouchEnabled and "TOUCH" or "VIM"))
+end
+local function hotbar()
+    local root=pg:FindFirstChild("TroopsSelector",true); local buttons={}
+    if not root then return buttons end
+    for _,b in ipairs(root:GetDescendants()) do if b:IsA("GuiButton") and b.Name=="InteractiveButton" and onScreen(b) then buttons[#buttons+1]=b end end
+    if #buttons~=5 then return {} end
+    local minx,maxx,miny,maxy=math.huge,-math.huge,math.huge,-math.huge
+    for _,b in ipairs(buttons) do local p=midpoint(b);minx=math.min(minx,p.X);maxx=math.max(maxx,p.X);miny=math.min(miny,p.Y);maxy=math.max(maxy,p.Y) end
+    local horizontal=maxx-minx>=maxy-miny
+    table.sort(buttons,function(a,b) local x,y=midpoint(a),midpoint(b); return horizontal and (x.X<y.X or x.X==y.X and x.Y<y.Y) or not horizontal and (x.Y<y.Y or x.Y==y.Y and x.X<y.X) end)
+    return buttons
+end
+local function colorState(b)
+    local function read(c) if c.G>.46 and c.G>c.R*1.48 and c.G>c.B*1.4 then return "GREEN" elseif c.R>.5 and c.R>c.G*1.5 and c.R>c.B*1.32 then return "RED" end end
+    local objs={b}; for _,n in ipairs(b:GetChildren()) do if n:IsA("GuiObject") then objs[#objs+1]=n end end
+    for _,n in ipairs(objs) do if visible(n) then local s=n.BackgroundTransparency<.85 and read(n.BackgroundColor3); if s then return s end; if n:IsA("ImageButton") or n:IsA("ImageLabel") then s=n.ImageTransparency<.85 and read(n.ImageColor3);if s then return s end end end end
+end
+local function autoSkip()
+    local match=pg:FindFirstChild("Match"); if not match then return end
+    local labels,buttons={},{}
+    for _,n in ipairs(match:GetDescendants()) do if onScreen(n) then if norm(txt(n))=="autoskip" then labels[#labels+1]=n end; if n:IsA("GuiButton") and norm(n.Name)=="onandoff" then buttons[#buttons+1]=n end end end
+    local best,score
+    for _,l in ipairs(labels) do for _,b in ipairs(buttons) do local d=(midpoint(l)-midpoint(b)).Magnitude; if d<240 and (not score or d<score) then best,score=b,d end end end
+    return best,best and colorState(best)
+end
+local function ensureSkip()
+    local b,state=waitFor(2,function() local n,s=autoSkip(); if n and s then return n,s end end)
+    if not b then log("AUTOSKIP unknown; turn it on manually"); return false end
+    if state=="GREEN" then log("AUTOSKIP GREEN"); return true end
+    tapButton(b)
+    if waitFor(2,function() local _,s=autoSkip(); return s=="GREEN" end) then log("AUTOSKIP GREEN"); return true end
+    log("AUTOSKIP not confirmed; turn it on manually"); return false
+end
+local function level(m)
+    if not m or not m.Parent then return end
+    for _,k in ipairs({"Level","level","UpgradeLevel","upgradeLevel"}) do local v=tonumber(m:GetAttribute(k)); if v then return v end end
+    for _,n in ipairs(m:GetDescendants()) do if n:IsA("IntValue") or n:IsA("NumberValue") then local k=norm(n.Name); if k=="level" or k=="upgradelevel" then return tonumber(n.Value) end elseif n:IsA("TextLabel") then local v=tonumber(n.Text:lower():match("level%s*:?%s*(%d+)")); if v then return v end end end
+end
+local function pos(m) local ok,v=pcall(function() return m:GetPivot().Position end); return ok and v or nil end
+local function vec(a) return Vector3.new(a[1],a[2],a[3]) end
+local function distance(a,b) return (a-b).Magnitude end
+local function troops() local f=workspace:FindFirstChild("Troops"); return f and f:GetChildren() or {} end
+local function locate(a)
+    local p=vec(a.Pos); local found
+    for _,m in ipairs(troops()) do if m:IsA("Model") and norm(m.Name)==norm(a.Name) then local q=pos(m); if q and distance(q,p)<=1.6 then if found then return nil,"AMBIGUOUS" end; found=m end end end
+    return found,found and "FOUND" or "ABSENT"
+end
+local function preview()
+    local f=workspace:FindFirstChild("PlacingModels"); if not f then return end
+    for _,m in ipairs(f:GetDescendants()) do if m:IsA("Model") then for _,n in ipairs(names) do if norm(m.Name)==norm(n) then return m,n end end end end
+end
+local function inspectRoot()
+    local match=pg:FindFirstChild("Match"); local n=match and match:FindFirstChild("InspectMenu",true)
+    return n and visible(n) and n or nil
+end
+local function inspect(a)
+    local r=inspectRoot(); if not r then return end
+    local match=false; local lv
+    for _,n in ipairs(r:GetDescendants()) do if visible(n) then local t=txt(n); local k=norm(t); local wanted=norm(a.Name); if k==wanted or k:sub(1,#wanted)==wanted and #k<=#wanted+18 then match=true end; local l=tonumber(t:lower():match("level%s*:?%s*(%d+)"));if l then lv=l end end end
+    local b=r:FindFirstChild("UpgradeButton",true); if not match or not lv or not b or not b:IsA("GuiButton") or not onScreen(b) then return end
+    local price=parseMoney(txt(b)); local seen={}
+    if price then seen[price]=true end
+    for _,n in ipairs(b:GetDescendants()) do if visible(n) then local p=parseMoney(txt(n)); if p then seen[p]=true end end end
+    local count=0; for p in pairs(seen) do count=count+1;price=p end
+    if count==0 then -- older HUD stores the price in a neighboring label
+        local nearest=math.huge; local ambiguous=false
+        for _,n in ipairs(r:GetDescendants()) do if onScreen(n) then local p=parseMoney(txt(n));local path=n:GetFullName():lower();if p and not path:find("sell",1,true) and not path:find("refund",1,true) then local d=(midpoint(n)-midpoint(b)).Magnitude; if d<130 then if d<nearest-5 then price,nearest,ambiguous=p,d,false elseif math.abs(d-nearest)<=5 and p~=price then ambiguous=true end end end end end
+        if ambiguous then price=nil end
+    elseif count>1 then price=nil end
+    if not price then return end
+    return {button=b,level=lv,cost=price}
+end
+local savedCamera
+local function aim(target,offset)
+    local c=workspace.CurrentCamera; if not c then return end
+    if not savedCamera then savedCamera={c=c,kind=c.CameraType,frame=c.CFrame,subject=c.CameraSubject} end
+    c.CameraType=Enum.CameraType.Scriptable; c.CFrame=CFrame.lookAt(target+offset,target); task.wait(.13)
+    local p,on=c:WorldToViewportPoint(target); if on then return p,c end
+end
+local function restoreCamera()
+    if savedCamera then local s=savedCamera; savedCamera=nil; pcall(function() if workspace.CurrentCamera==s.c then s.c.CFrame=s.frame;s.c.CameraSubject=s.subject;s.c.CameraType=s.kind end end) end
+end
+local function rayFrom(c,p,params)
+    local r=c:ViewportPointToRay(p.X,p.Y); return workspace:Raycast(r.Origin,r.Direction*350,params)
+end
+local function ground(a)
+    local p=vec(a.Pos); local excludes={}; for _,n in ipairs({"Troops","PlacingModels"}) do local f=workspace:FindFirstChild(n); if f then excludes[#excludes+1]=f end end; if player.Character then excludes[#excludes+1]=player.Character end
+    local params=RaycastParams.new();params.FilterType=Enum.RaycastFilterType.Exclude;params.FilterDescendantsInstances=excludes
+    -- Recorded pivot is not the ground. Find a surface directly below it,
+    -- never replace X/Z or invent a fixed height from the old map.
+    local hit=workspace:Raycast(p+Vector3.new(0,.1,0),Vector3.new(0,-25,0),params)
+    if not hit or hit.Normal.Y<.85 then return end
+    return hit.Position,params
+end
+local confirmed,uncertain,blocked,done,placeClicks={},{},{},{},{}
+local function clearPreview()
+    local m,n=preview(); if not m then return true end
+    local b=hotbar()[slot[n]]; if not b or not active() then return false end
+    tapButton(b); return waitFor(1,function() return preview()==nil end)==true
+end
+local function place(a)
+    local m,why=locate(a); if m then confirmed[a.Key]=true;return "OK","already observed at XYZ" end
+    if why=="AMBIGUOUS" or confirmed[a.Key] or uncertain[a.Key] then return "DEFER","identity or prior debit unresolved; no duplicate" end
+    if (placeClicks[a.Key] or 0)>=3 then return "DEFER","3 actual placement attempts used; awaiting possible late model" end
+    local balance=cash(); if balance==nil or balance<a.CostEstimate then return "WAIT","need placement cash ~"..a.CostEstimate end
+    local g,params=ground(a); if not g then return "DEFER","ground not visible or sloped" end
+    local views={Vector3.new(10,30,12),Vector3.new(-15,30,10),Vector3.new(1,42,-10)}
+    for attempt,offset in ipairs(views) do
+        if not active() then return "STOP" end
+        local late=locate(a); if late then confirmed[a.Key]=true;return "OK","late model confirmed before retry" end
+        if (placeClicks[a.Key] or 0)>=3 then return "DEFER","3 actual placement attempts used" end
+        local pre,n=preview()
+        if pre and n~=a.Name then if not clearPreview() then return "DEFER","different preview cannot be deselected safely" end;pre=nil end
+        if not pre then
+            local b=hotbar()[slot[a.Name]]; if not b then return "DEFER","5 hotbar buttons not ready" end
+            tapButton(b,attempt==2 and "VIM" or nil)
+            pre=waitFor(1.3,function() local model,nm=preview(); if model and nm==a.Name then return model end end)
+        end
+        if pre then
+            local p,c=aim(g,offset); local hit=p and rayFrom(c,p,params)
+            if hit and (hit.Position-g).Magnitude<.8 then
+                local before=cash(); if not before or before<a.CostEstimate then return "WAIT","cash changed" end
+                local preexisting={};for _,t in ipairs(troops()) do preexisting[t]=true end
+                local method=(UIS.TouchEnabled and attempt~=2) and "TOUCH" or "VIM"
+                if not active() then return "STOP" end
+                placeClicks[a.Key]=(placeClicks[a.Key] or 0)+1
+                log("PLACE "..a.Key.." | "..a.Name.." | attempt "..placeClicks[a.Key].."/3 | "..method)
+                tap(p.X,p.Y,method)
+                local debitSeen=false;local lastBalance=before
+                local placed=waitFor(4,function()
+                    local c=cash();if c and lastBalance and c<lastBalance then debitSeen=true end;if c then lastBalance=c end
+                    return locate(a)
+                end)
+                if placed then confirmed[a.Key]=true; return "OK","model confirmed" end
+                for _,t in ipairs(troops()) do if t:IsA("Model") and not preexisting[t] and norm(t.Name)==norm(a.Name) then uncertain[a.Key]=true; return "DEFER","new same-type model outside target tolerance; no retry" end end
+                local after=cash(); if debitSeen or not after or after~=before then uncertain[a.Key]=true;return "DEFER","cash changed but placement not confirmed; no blind retry" end
+            end
+        end
+    end
+    return "DEFER","no confirmed placement after 3 attempts"
+end
+local function upgrade(a)
+    if blocked[a.Key] then return "DEFER","target previously unsafe" end
+    local m,why=locate(a); if not m then return "DEFER","target "..why end
+    local lv=level(m); if not lv then return "DEFER","model level unknown" end
+    if lv>=a.Level then return "OK","level already reached" end
+    if lv~=a.FromLevel then return "DEFER","previous level not reached" end
+    if uncertain[a.Key..":"..a.Level] then return "DEFER","previous upgrade unconfirmed; no blind retry" end
+    if preview() and not clearPreview() then return "DEFER","placement preview cannot be deselected safely" end
+    local r=inspectRoot()
+    if r then
+        local close=r:FindFirstChild("CloseButton",true) or r:FindFirstChild("ExitButton",true)
+        if close and close:IsA("GuiButton") then tapButton(close);task.wait(.2) end
+        if inspectRoot() then
+            -- Do not click Upgrade on an old menu whose selected instance is unknown.
+            -- Click on empty visible ground only with no placement preview.
+            local target=pos(m);local p,c=aim(target+Vector3.new(0,0,12),Vector3.new(12,30,10))
+            if p then local params=RaycastParams.new();params.FilterType=Enum.RaycastFilterType.Include;params.FilterDescendantsInstances={workspace:FindFirstChild("Troops")}; if not rayFrom(c,p,params) then tap(p.X,p.Y,UIS.TouchEnabled and "TOUCH" or "VIM");task.wait(.2) end end
+        end
+        if inspectRoot() then return "DEFER","cannot confirm previous InspectMenu closed" end
+    end
+    local folder=workspace:FindFirstChild("Troops"); if not folder then return "DEFER","Troops missing" end
+    local params=RaycastParams.new(); params.FilterType=Enum.RaycastFilterType.Include;params.FilterDescendantsInstances={folder}
+    local target=pos(m); if not target then return "DEFER","no pivot" end
+    local center=target; pcall(function() local cf,size=m:GetBoundingBox(); if size.Y<60 then center=cf.Position end end)
+    local offsets={Vector3.new(13,15,12),Vector3.new(-14,12,10),Vector3.new(1,22,-12),Vector3.new(18,9,-4)}
+    local state
+    for i,off in ipairs(offsets) do
+        if not active() then return "STOP" end
+        local p,c=aim(center,off); local hit=p and rayFrom(c,p,params)
+        if hit and hit.Instance:IsDescendantOf(m) and active() then
+            tap(p.X,p.Y,(UIS.TouchEnabled and i%2==1) and "TOUCH" or "VIM")
+            state=waitFor(1,function() return inspect(a) end)
+            if state and state.level==lv then break end
+            if inspectRoot() then return "DEFER","unexpected InspectMenu; no upgrade sent" end
+        end
+    end
+    if not state or state.level~=lv then return "DEFER","exact selection not confirmed" end
+    local before=cash(); if not before or before<state.cost then return "WAIT","need live upgrade price "..state.cost end
+    local check=locate(a); if check~=m or level(m)~=lv then return "DEFER","model changed before upgrade" end
+    local otherLevels={}; for _,t in ipairs(troops()) do if t:IsA("Model") and t~=m and norm(t.Name)==norm(a.Name) then otherLevels[t]=level(t) end end
+    log("UPGRADE "..a.Key.." | "..lv.." -> "..a.Level.." | $"..state.cost)
+    if not active() then return "STOP" end
+    tapButton(state.button)
+    local reached=waitFor(4,function() local t=locate(a); return t and (level(t) or 0)>=a.Level end)
+    for t,l in pairs(otherLevels) do if t.Parent and l and (level(t) or 0)>l then blocked[a.Key]=true;return "DEFER","different copy changed level; further upgrades blocked" end end
+    if reached then return "OK","target level confirmed" end
+    uncertain[a.Key..":"..a.Level]=true
+    return "DEFER","upgrade sent but level not confirmed; no blind retry"
+end
+local function process(i)
+    local a=actions[i]
+    if done[i] then return "OK" end
+    local w=wave(); if not w or w<a.Wave then return "WAIT","wait wave "..a.Wave end
+    local state,why
+    if a.Kind=="Place" then state,why=place(a) else state,why=upgrade(a) end
+    restoreCamera()
+    if state=="OK" then done[i]=true;log(string.format("CONFIRMED %d/%d | %s %s | %s",i,#actions,a.Kind,a.Key,why or "")) end
+    return state,why
+end
+local function runRound()
+    running=true;stopped=false;armed=false;roundCount=roundCount+1
+    confirmed,uncertain,blocked,done,placeClicks={},{},{},{},{}
+    panel.Size=UDim2.fromOffset(248,60);for _,b in pairs(slotButtons) do b.Visible=false end;start.Visible=false;copy.Visible=false;toggle.Visible=false;stop.Position=UDim2.fromOffset(127,30);stop.Size=UDim2.fromOffset(115,24);status.Size=UDim2.fromOffset(117,32)
+    log("ROUND "..roundCount.." | 76 actions | live XYZ aim | no fixed screen coordinates")
+    ensureSkip()
+    local pending={};local nextTry={}; local tries={};local i=1;local lastInfo=0
+    while active() do
+        local now=os.clock(); local advanced=false
+        -- Revisit deferred actions without letting later upgrades skip their own prerequisite.
+        for j=1,i-1 do
+            if not active() then break end
+            if pending[j] and now>=(nextTry[j] or 0) then
+                local a=actions[j]; local cap=9
+                if (tries[j] or 0)<cap then
+                    local s,why=process(j)
+                    if s=="OK" then pending[j]=nil;advanced=true;break end
+                    if s=="STOP" then break end
+                    if s=="DEFER" then tries[j]=(tries[j] or 0)+1;log("RECOVERY "..a.Key.." #"..j.." | "..tostring(why)) end
+                    nextTry[j]=os.clock()+(s=="WAIT" and 3 or 8)
+                else
+                    -- Even after retry budget is exhausted, accept a delayed observation;
+                    -- never send another command for this action.
+                    local t=locate(a); if t and (a.Kind=="Place" or (level(t) or 0)>=a.Level) then done[j]=true;pending[j]=nil;confirmed[a.Key]=true;log("LATE CONFIRMED #"..j);advanced=true;break end
+                    nextTry[j]=now+4
+                end
+            end
+        end
+        if not advanced and i<=#actions then
+            local s,why=process(i)
+            if s=="OK" then i=i+1
+            elseif s=="DEFER" then pending[i]=true;tries[i]=1;nextTry[i]=os.clock()+5;log("DEFER #"..i.." | "..tostring(why));i=i+1
+            elseif s=="STOP" then break
+            elseif os.clock()-lastInfo>5 then lastInfo=os.clock();log("WAIT #"..i.." | "..tostring(why)) end
+        elseif i>#actions and next(pending)==nil then
+            if not done.completed then done.completed=true;log("COMPLETE 76/76 | waiting for match result") end
+        end
+        task.wait(.25)
+    end
+    restoreCamera();local count=0;for n=1,#actions do if done[n] then count=count+1 end end
+    log("ROUND SUMMARY | confirmed "..count.."/"..#actions)
+    running=false;panel.Size=UDim2.fromOffset(248,246);status.Size=UDim2.new(1,-12,0,32);for _,b in pairs(slotButtons) do b.Visible=true end;start.Visible=true;copy.Visible=true;toggle.Visible=true;stop.Position=UDim2.fromOffset(127,180);stop.Size=UDim2.fromOffset(115,27)
+end
+local function safeRound()
+    local ok,err=xpcall(runRound,(debug and debug.traceback) or tostring)
+    restoreCamera();running=false
+    if not ok then stopped=true;armed=false;log("ERROR | "..tostring(err));panel.Size=UDim2.fromOffset(248,246);for _,b in pairs(slotButtons) do b.Visible=true end;start.Visible=true;copy.Visible=true;toggle.Visible=true;stop.Position=UDim2.fromOffset(127,180);stop.Size=UDim2.fromOffset(115,27);status.Size=UDim2.new(1,-12,0,32) end
+end
+start.Activated:Connect(function()
+    if running or armed then return end
+    if not validSlots() then log("Set four DISTINCT slots matching equipped units");return end
+    if type(writefile)=="function" then pcall(writefile,file,HttpService:JSONEncode(slot)) end
+    stopped=false;armed=true;log("ARMED | waiting for Wave 1, empty Troops, cash HUD")
+end)
+stop.Activated:Connect(function() stopped=true;armed=false;replayEnabled=false;toggle.Text="REPLAY: OFF";restoreCamera();log("STOPPED") end)
+local resultPressed=false
+log("READY | verify map & slots, START before Wave 1; Replay ON")
+while gui.Parent do
+    local cam=workspace.CurrentCamera;if cam then scale.Scale=math.clamp(cam.ViewportSize.Y/650,.60,1) end
+    if not running and not stopped then
+        local b,result=resultButton()
+        if result then
+            if replayEnabled and not resultPressed and b then
+                resultPressed=true;log("PLAY AGAIN | visible match finish button, once")
+                tapButton(b);armed=true
+            end
+        else
+            if resultPressed then resultPressed=false end
+            if armed and wave()==1 and cash()~=nil and workspace:FindFirstChild("Troops") and #troops()==0 and #hotbar()==5 then safeRound() end
+        end
+    end
+    task.wait(.25)
+end
+restoreCamera()
