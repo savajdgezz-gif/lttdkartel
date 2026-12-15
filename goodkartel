@@ -1,4 +1,4 @@
-local FARM=[========[-- NORTHPOLE v39 | MENU RECOVERY + UTC PRIORITY | NO AUTOEXECUTE
+local FARM=[========[-- NORTHPOLE v40 | SMALL WINDOW + UTC PRIORITY | NO AUTOEXECUTE
 -- Temporary upgrade failures enter a round-local recovery queue; other units keep progressing.
 -- Temporary missing/sleeping models wait without spending retry budget.
 -- Explicit sleeping flags only; temporary visibility is not proof of sleep.
@@ -12,7 +12,7 @@ local FARM=[========[-- NORTHPOLE v39 | MENU RECOVERY + UTC PRIORITY | NO AUTOEX
 -- Use only where automation is permitted. Not tested in Roblox/Delta.
 -- Record contains no slots, no ground surface ray and no map label.
 -- Verify saved slots and recorded map before executing. SOLO only.
-local queueNext,transitionBusy = ...
+local queueNext,transitionBusy,Input = ...
 local HttpService=game:GetService("HttpService")
 local actions=HttpService:JSONDecode([==[[{"Kind":"Place","Key":"T1","Name":"PumpkinFarmer","Pos":[-75.27851867675781,13.128976821899414,-320.2524108886719],"CostEstimate":200,"Pivot":[-75.27851867675781,13.128976821899414,-320.2524108886719,1,0,0,0,1,0,0,0,1]},{"Kind":"Place","Key":"T2","Name":"PumpkinFarmer","Pos":[-76.10868835449219,13.128969192504883,-335.82598876953125],"CostEstimate":200,"Pivot":[-76.10868835449219,13.128969192504883,-335.82598876953125,1,0,0,0,1,0,0,0,1]},{"Kind":"Place","Key":"T3","Name":"PumpkinFarmer","Pos":[-60.9339714050293,13.128976821899414,-233.85629272460938],"CostEstimate":200,"Pivot":[-60.9339714050293,13.128976821899414,-233.85629272460938,1,0,0,0,1,0,0,0,1]},{"Kind":"Place","Key":"T4","Name":"PumpkinFarmer","Pos":[-43.29868698120117,13.128973007202148,-184.49716186523438],"CostEstimate":200,"Pivot":[-43.29868698120117,13.128973007202148,-184.49716186523438,1,0,0,0,1,0,0,0,1]},{"Kind":"Place","Key":"T5","Name":"PumpkinFarmer","Pos":[-57.15621566772461,13.128976821899414,-302.3467102050781],"CostEstimate":200,"Pivot":[-57.15621566772461,13.128976821899414,-302.3467102050781,1,0,0,0,1,0,0,0,1]},{"Kind":"Place","Key":"T6","Name":"ScientistTVMan","Pos":[-110.73404693603516,13.39871883392334,-299.9179992675781],"CostEstimate":200,"Pivot":[-110.73404693603516,13.39871883392334,-299.9179992675781,1,0,0,0,1,0,0,0,1]},{"Kind":"Upgrade","Key":"T6","Name":"ScientistTVMan","Pos":[-110.73404693603516,13.39871883392334,-299.9179992675781],"FromLevel":1,"Level":2},{"Kind":"Upgrade","Key":"T1","Name":"PumpkinFarmer","Pos":[-75.27851867675781,13.128976821899414,-320.2524108886719],"FromLevel":1,"Level":2},{"Kind":"Upgrade","Key":"T2","Name":"PumpkinFarmer","Pos":[-76.10868835449219,13.128969192504883,-335.82598876953125],"FromLevel":1,"Level":2},{"Kind":"Upgrade","Key":"T5","Name":"PumpkinFarmer","Pos":[-57.15621566772461,13.128976821899414,-302.3467102050781],"FromLevel":1,"Level":2},{"Kind":"Upgrade","Key":"T3","Name":"PumpkinFarmer","Pos":[-60.9339714050293,13.128976821899414,-233.85629272460938],"FromLevel":1,"Level":2},{"Kind":"Upgrade","Key":"T4","Name":"PumpkinFarmer","Pos":[-43.29868698120117,13.128973007202148,-184.49716186523438],"FromLevel":1,"Level":2},{"Kind":"Upgrade","Key":"T6","Name":"ScientistTVMan","Pos":[-110.73404693603516,13.39871883392334,-299.9179992675781],"FromLevel":2,"Level":3},{"Kind":"Upgrade","Key":"T1","Name":"PumpkinFarmer","Pos":[-75.27851867675781,13.128976821899414,-320.2524108886719],"FromLevel":2,"Level":3},{"Kind":"Upgrade","Key":"T2","Name":"PumpkinFarmer","Pos":[-76.10868835449219,13.128969192504883,-335.82598876953125],"FromLevel":2,"Level":3},{"Kind":"Upgrade","Key":"T5","Name":"PumpkinFarmer","Pos":[-57.15621566772461,13.128976821899414,-302.3467102050781],"FromLevel":2,"Level":3},{"Kind":"Upgrade","Key":"T3","Name":"PumpkinFarmer","Pos":[-60.9339714050293,13.128976821899414,-233.85629272460938],"FromLevel":2,"Level":3},{"Kind":"Upgrade","Key":"T4","Name":"PumpkinFarmer","Pos":[-43.29868698120117,13.128973007202148,-184.49716186523438],"FromLevel":2,"Level":3},{"Kind":"Upgrade","Key":"T6","Name":"ScientistTVMan","Pos":[-110.73404693603516,13.39871883392334,-299.9179992675781],"FromLevel":3,"Level":4},{"Kind":"Upgrade","Key":"T1","Name":"PumpkinFarmer","Pos":[-75.27851867675781,13.128976821899414,-320.2524108886719],"FromLevel":3,"Level":4},{"Kind":"Upgrade","Key":"T6","Name":"ScientistTVMan","Pos":[-110.73404693603516,13.39871883392334,-299.9179992675781],"FromLevel":4,"Level":5},{"Kind":"Upgrade","Key":"T1","Name":"PumpkinFarmer","Pos":[-75.27851867675781,13.128976821899414,-320.2524108886719],"FromLevel":4,"Level":5},{"Kind":"Upgrade","Key":"T2","Name":"PumpkinFarmer","Pos":[-76.10868835449219,13.128969192504883,-335.82598876953125],"FromLevel":3,"Level":4},{"Kind":"Upgrade","Key":"T5","Name":"PumpkinFarmer","Pos":[-57.15621566772461,13.128976821899414,-302.3467102050781],"FromLevel":3,"Level":4},{"Kind":"Upgrade","Key":"T2","Name":"PumpkinFarmer","Pos":[-76.10868835449219,13.128969192504883,-335.82598876953125],"FromLevel":4,"Level":5},{"Kind":"Upgrade","Key":"T6","Name":"ScientistTVMan","Pos":[-110.73404693603516,13.39871883392334,-299.9179992675781],"FromLevel":5,"Level":6},{"Kind":"Upgrade","Key":"T5","Name":"PumpkinFarmer","Pos":[-57.15621566772461,13.128976821899414,-302.3467102050781],"FromLevel":4,"Level":5},{"Kind":"Upgrade","Key":"T3","Name":"PumpkinFarmer","Pos":[-60.9339714050293,13.128976821899414,-233.85629272460938],"FromLevel":3,"Level":4},{"Kind":"Upgrade","Key":"T3","Name":"PumpkinFarmer","Pos":[-60.9339714050293,13.128976821899414,-233.85629272460938],"FromLevel":4,"Level":5},{"Kind":"Upgrade","Key":"T4","Name":"PumpkinFarmer","Pos":[-43.29868698120117,13.128973007202148,-184.49716186523438],"FromLevel":3,"Level":4},{"Kind":"Upgrade","Key":"T4","Name":"PumpkinFarmer","Pos":[-43.29868698120117,13.128973007202148,-184.49716186523438],"FromLevel":4,"Level":5},{"Kind":"Place","Key":"T7","Name":"UpgradedTitanCameraman","Pos":[-92.9710693359375,19.116941452026367,-278.9793395996094],"CostEstimate":1500,"Pivot":[-92.9710693359375,19.116941452026367,-278.9793395996094,1,0,0,0,1,0,0,0,1]},{"Kind":"Upgrade","Key":"T7","Name":"UpgradedTitanCameraman","Pos":[-92.9710693359375,19.116941452026367,-278.9793395996094],"FromLevel":1,"Level":2},{"Kind":"Upgrade","Key":"T7","Name":"UpgradedTitanCameraman","Pos":[-92.9710693359375,19.116941452026367,-278.9793395996094],"FromLevel":2,"Level":3},{"Kind":"Place","Key":"T8","Name":"MedicCameraman","Pos":[-89.4378662109375,13.127859115600586,-282.9404602050781],"CostEstimate":300,"Pivot":[-89.4378662109375,13.127859115600586,-282.9404602050781,1,0,0,0,1,0,0,0,1]},{"Kind":"Upgrade","Key":"T8","Name":"MedicCameraman","Pos":[-89.4378662109375,13.127859115600586,-282.9404602050781],"FromLevel":1,"Level":2},{"Kind":"Upgrade","Key":"T8","Name":"MedicCameraman","Pos":[-89.4378662109375,13.127859115600586,-282.9404602050781],"FromLevel":2,"Level":3},{"Kind":"Upgrade","Key":"T7","Name":"UpgradedTitanCameraman","Pos":[-92.9710693359375,19.116941452026367,-278.9793395996094],"FromLevel":3,"Level":4},{"Kind":"Upgrade","Key":"T7","Name":"UpgradedTitanCameraman","Pos":[-92.9710693359375,19.116941452026367,-278.9793395996094],"FromLevel":4,"Level":5},{"Kind":"Upgrade","Key":"T6","Name":"ScientistTVMan","Pos":[-110.73404693603516,13.39871883392334,-299.9179992675781],"FromLevel":6,"Level":7},{"Kind":"Upgrade","Key":"T7","Name":"UpgradedTitanCameraman","Pos":[-92.9710693359375,19.116941452026367,-278.9793395996094],"FromLevel":5,"Level":6},{"Kind":"Place","Key":"T9","Name":"UpgradedTitanCameraman","Pos":[-92.98621368408203,19.116939544677734,-294.22039794921875],"CostEstimate":1500,"Pivot":[-92.98621368408203,19.116939544677734,-294.22039794921875,1,0,0,0,1,0,0,0,1]},{"Kind":"Upgrade","Key":"T9","Name":"UpgradedTitanCameraman","Pos":[-92.98621368408203,19.116939544677734,-294.22039794921875],"FromLevel":1,"Level":2},{"Kind":"Upgrade","Key":"T9","Name":"UpgradedTitanCameraman","Pos":[-92.98621368408203,19.116939544677734,-294.22039794921875],"FromLevel":2,"Level":3},{"Kind":"Upgrade","Key":"T8","Name":"MedicCameraman","Pos":[-89.4378662109375,13.127859115600586,-282.9404602050781],"FromLevel":3,"Level":4},{"Kind":"Upgrade","Key":"T9","Name":"UpgradedTitanCameraman","Pos":[-92.98621368408203,19.116939544677734,-294.22039794921875],"FromLevel":3,"Level":4},{"Kind":"Upgrade","Key":"T9","Name":"UpgradedTitanCameraman","Pos":[-92.98621368408203,19.116939544677734,-294.22039794921875],"FromLevel":4,"Level":5},{"Kind":"Upgrade","Key":"T9","Name":"UpgradedTitanCameraman","Pos":[-92.98621368408203,19.116939544677734,-294.22039794921875],"FromLevel":5,"Level":6},{"Kind":"Place","Key":"T10","Name":"UpgradedTitanCameraman","Pos":[-89.57887268066406,19.116943359375,-307.957275390625],"CostEstimate":1500,"Pivot":[-89.57887268066406,19.116943359375,-307.957275390625,1,0,0,0,1,0,0,0,1]},{"Kind":"Upgrade","Key":"T10","Name":"UpgradedTitanCameraman","Pos":[-89.57887268066406,19.116943359375,-307.957275390625],"FromLevel":1,"Level":2},{"Kind":"Upgrade","Key":"T10","Name":"UpgradedTitanCameraman","Pos":[-89.57887268066406,19.116943359375,-307.957275390625],"FromLevel":2,"Level":3},{"Kind":"Upgrade","Key":"T10","Name":"UpgradedTitanCameraman","Pos":[-89.57887268066406,19.116943359375,-307.957275390625],"FromLevel":3,"Level":4},{"Kind":"Upgrade","Key":"T10","Name":"UpgradedTitanCameraman","Pos":[-89.57887268066406,19.116943359375,-307.957275390625],"FromLevel":4,"Level":5},{"Kind":"Upgrade","Key":"T10","Name":"UpgradedTitanCameraman","Pos":[-89.57887268066406,19.116943359375,-307.957275390625],"FromLevel":5,"Level":6},{"Kind":"Place","Key":"T11","Name":"MedicCameraman","Pos":[-86.55386352539062,13.127862930297852,-298.62677001953125],"CostEstimate":300,"Pivot":[-86.55386352539062,13.127862930297852,-298.62677001953125,1,0,0,0,1,0,0,0,1]},{"Kind":"Upgrade","Key":"T11","Name":"MedicCameraman","Pos":[-86.55386352539062,13.127862930297852,-298.62677001953125],"FromLevel":1,"Level":2},{"Kind":"Upgrade","Key":"T11","Name":"MedicCameraman","Pos":[-86.55386352539062,13.127862930297852,-298.62677001953125],"FromLevel":2,"Level":3},{"Kind":"Upgrade","Key":"T11","Name":"MedicCameraman","Pos":[-86.55386352539062,13.127862930297852,-298.62677001953125],"FromLevel":3,"Level":4},{"Kind":"Place","Key":"T12","Name":"UpgradedTitanCameraman","Pos":[-72.55491638183594,19.116943359375,-297.4478454589844],"CostEstimate":1500,"Pivot":[-72.55491638183594,19.116943359375,-297.4478454589844,1,0,0,0,1,0,0,0,1]},{"Kind":"Upgrade","Key":"T12","Name":"UpgradedTitanCameraman","Pos":[-72.55491638183594,19.116943359375,-297.4478454589844],"FromLevel":1,"Level":2},{"Kind":"Upgrade","Key":"T12","Name":"UpgradedTitanCameraman","Pos":[-72.55491638183594,19.116943359375,-297.4478454589844],"FromLevel":2,"Level":3},{"Kind":"Upgrade","Key":"T12","Name":"UpgradedTitanCameraman","Pos":[-72.55491638183594,19.116943359375,-297.4478454589844],"FromLevel":3,"Level":4},{"Kind":"Upgrade","Key":"T12","Name":"UpgradedTitanCameraman","Pos":[-72.55491638183594,19.116943359375,-297.4478454589844],"FromLevel":4,"Level":5},{"Kind":"Upgrade","Key":"T12","Name":"UpgradedTitanCameraman","Pos":[-72.55491638183594,19.116943359375,-297.4478454589844],"FromLevel":5,"Level":6},{"Kind":"Place","Key":"T13","Name":"UpgradedTitanCameraman","Pos":[-101.28736877441406,19.116943359375,-258.2791748046875],"CostEstimate":1500,"Pivot":[-101.28736877441406,19.116943359375,-258.2791748046875,1,0,0,0,1,0,0,0,1]},{"Kind":"Upgrade","Key":"T13","Name":"UpgradedTitanCameraman","Pos":[-101.28736877441406,19.116943359375,-258.2791748046875],"FromLevel":1,"Level":2},{"Kind":"Upgrade","Key":"T13","Name":"UpgradedTitanCameraman","Pos":[-101.28736877441406,19.116943359375,-258.2791748046875],"FromLevel":2,"Level":3},{"Kind":"Upgrade","Key":"T13","Name":"UpgradedTitanCameraman","Pos":[-101.28736877441406,19.116943359375,-258.2791748046875],"FromLevel":3,"Level":4},{"Kind":"Upgrade","Key":"T13","Name":"UpgradedTitanCameraman","Pos":[-101.28736877441406,19.116943359375,-258.2791748046875],"FromLevel":4,"Level":5},{"Kind":"Upgrade","Key":"T13","Name":"UpgradedTitanCameraman","Pos":[-101.28736877441406,19.116943359375,-258.2791748046875],"FromLevel":5,"Level":6},{"Kind":"Place","Key":"T14","Name":"UpgradedTitanCameraman","Pos":[-104.39833068847656,19.116939544677734,-307.42156982421875],"CostEstimate":1500,"Pivot":[-104.39833068847656,19.116939544677734,-307.42156982421875,1,0,0,0,1,0,0,0,1]},{"Kind":"Upgrade","Key":"T14","Name":"UpgradedTitanCameraman","Pos":[-104.39833068847656,19.116939544677734,-307.42156982421875],"FromLevel":1,"Level":2},{"Kind":"Upgrade","Key":"T14","Name":"UpgradedTitanCameraman","Pos":[-104.39833068847656,19.116939544677734,-307.42156982421875],"FromLevel":2,"Level":3},{"Kind":"Upgrade","Key":"T14","Name":"UpgradedTitanCameraman","Pos":[-104.39833068847656,19.116939544677734,-307.42156982421875],"FromLevel":3,"Level":4},{"Kind":"Upgrade","Key":"T14","Name":"UpgradedTitanCameraman","Pos":[-104.39833068847656,19.116939544677734,-307.42156982421875],"FromLevel":4,"Level":5},{"Kind":"Upgrade","Key":"T14","Name":"UpgradedTitanCameraman","Pos":[-104.39833068847656,19.116939544677734,-307.42156982421875],"FromLevel":5,"Level":6}]]==])
 local PLACE_ID=131703399727686
@@ -59,7 +59,7 @@ end
 local function button(text,x,y,w)
     local b=Instance.new("TextButton",panel); b.Size=UDim2.fromOffset(w,27); b.Position=UDim2.fromOffset(x,y); b.Text=text; b.TextColor3=Color3.new(1,1,1); b.TextSize=12; b.BackgroundColor3=Color3.fromRGB(60,73,125); b.BorderSizePixel=0; Instance.new("UICorner",b).CornerRadius=UDim.new(0,5); return b
 end
-label("NORTHPOLE v39 | RECOVERY",4,22)
+local titleLabel=label("NORTHPOLE v40 | SMALL WINDOW",4,22)
 local status=label("Set actual hotbar slots; SOLO, correct map",28,32)
 local stopped=true; local running=false; local armed=false; local replayEnabled=true; local logLines={}; local roundCount=0
 local function log(s)
@@ -71,7 +71,7 @@ local function log(s)
             or s:find("STOPPED",1,true) or s:find("PLACE SKIP",1,true)
         if force or os.clock()-Pace.lastWrite>=2 then
             Pace.lastWrite=os.clock()
-            pcall(writefile,"LegacyTTD_v39_diagnostic.txt",table.concat(logLines,"\n"))
+            pcall(writefile,"LegacyTTD_v40_diagnostic.txt",table.concat(logLines,"\n"))
         end
     end
 end
@@ -87,6 +87,30 @@ local start=button("START / ARM",6,180,115)
 local stop=button("STOP",127,180,115)
 local copy=button("COPY LOGS",6,211,115)
 local toggle=button("REPLAY: ON",127,211,115)
+local function layout()
+    local c=workspace.CurrentCamera;if not c then return end
+    local v=c.ViewportSize
+    local small=Input.small(v)
+    local compact=small and not stopped and (armed or running)
+    if Input.compactMode==compact and Input.panelSize==v and Input.panelRunning==running then return end
+    Input.panelSize=v;Input.panelRunning=running
+    Input.compactMode=compact
+    titleLabel.Visible=not compact;status.Visible=not compact
+    for _,b in pairs(slotButtons) do b.Visible=not compact and not running end
+    start.Visible=not compact and not running;copy.Visible=start.Visible;toggle.Visible=start.Visible
+    if compact then
+        scale.Scale=math.min(1,v.X*.138/78,v.Y*.135/30)
+        panel.AnchorPoint=Vector2.new(.5,0);panel.Position=UDim2.new(.698,0,.135,0)
+        panel.Size=UDim2.fromOffset(78,30)
+        stop.Position=UDim2.fromOffset(2,2);stop.Size=UDim2.fromOffset(74,26)
+    else
+        panel.AnchorPoint=Vector2.new(1,0);panel.Position=UDim2.new(1,-8,0,small and 8 or 45)
+        scale.Scale=small and math.min(1,(v.Y-16)/246,(v.X-16)/248) or math.min(1,v.Y/650,v.X*.22/248)
+        panel.Size=UDim2.fromOffset(248,running and 60 or 246)
+        stop.Position=UDim2.fromOffset(127,running and 30 or 180);stop.Size=UDim2.fromOffset(115,running and 24 or 27)
+        status.Size=running and UDim2.fromOffset(117,32) or UDim2.new(1,-12,0,32)
+    end
+end
 copy.Activated:Connect(function() if type(setclipboard)=="function" then pcall(setclipboard,table.concat(logLines,"\n")) end end)
 toggle.Activated:Connect(function() replayEnabled=not replayEnabled; toggle.Text=replayEnabled and "REPLAY: ON" or "REPLAY: OFF" end)
 local function norm(v) return tostring(v or ""):lower():gsub("<[^>]*>",""):gsub("[^%w]","") end
@@ -115,7 +139,8 @@ local function onScreen(n)
     if not n:IsA("GuiObject") or not visible(n) then return false end
     local camera=workspace.CurrentCamera; if not camera then return false end
     local p=guiPoint(n); local v=camera.ViewportSize
-    return n.AbsoluteSize.X>1 and n.AbsoluteSize.Y>1 and p.X>2 and p.Y>2 and p.X<v.X-2 and p.Y<v.Y-2
+    local half=n.AbsoluteSize/2
+    return half.X>1 and half.Y>1 and p.X+half.X>3 and p.Y+half.Y>3 and p.X-half.X<v.X-3 and p.Y-half.Y<v.Y-3
 end
 local function parseMoney(t)
     local v,s=tostring(t):gsub("%s",""):match("%$([%d,%.]+)([kKmMbB]?)")
@@ -133,7 +158,10 @@ local function replayCandidate(b)
     local function exact(v)
         local n=norm(v); return n=="playagain" or n=="playagainbutton" or n=="replay" or n=="replaybutton"
     end
-    if exact(b.Name) or exact(txt(b)) then return true end
+    if exact(b.Name) then return true end
+    local key=norm(b.Name)
+    if key~="button" and key~="imagebutton" and key~="textbutton" and key~="interactivebutton" then return false end
+    if exact(txt(b)) then return true end
     for _,n in ipairs(b:GetDescendants()) do
         if visible(n) and exact(txt(n)) then return true end
     end
@@ -168,15 +196,20 @@ end
 local function tap(x,y,method,stillSafe)
     local c=workspace.CurrentCamera; if not c then return false end
     local v=c.ViewportSize; x=math.floor(x+.5); y=math.floor(y+.5)
-    if x<2 or y<2 or x>v.X-2 or y>v.Y-2 then return false end
+    local q=Vector2.new(x,y)
+    if not Input.world(c,q) or not active() then return Input.block("world point covered") end
     local touch=method=="TOUCH"
     local pressed=false
     local ok,err=pcall(function()
         if not touch then VIM:SendMouseMoveEvent(x,y,game); Pace.pause(.02,.04) end
-        if stillSafe and not stillSafe() then return false end
+        if not active() or not Input.world(c,q) or c.ViewportSize~=v or not stillSafe or not stillSafe() then
+            return Input.block("world target changed")
+        end
         pressed=true
-        if touch then VIM:SendTouchEvent(1,0,x,y); Pace.pause(.07,.12); VIM:SendTouchEvent(1,2,x,y)
-        else VIM:SendMouseButtonEvent(x,y,0,true,game,0); Pace.pause(.06,.10); VIM:SendMouseButtonEvent(x,y,0,false,game,0) end
+        if touch then VIM:SendTouchEvent(1,0,x,y);VIM:SendTouchEvent(1,2,x,y)
+        else VIM:SendMouseButtonEvent(x,y,0,true,game,0);VIM:SendMouseButtonEvent(x,y,0,false,game,0) end
+        pressed=false
+        Pace.pause(touch and .07 or .06,touch and .12 or .10)
         return true
     end)
     if not ok then
@@ -185,21 +218,32 @@ local function tap(x,y,method,stillSafe)
     end
     return ok and err==true
 end
-local function tapButton(b,method)
-    if not b or not b:IsA("GuiButton") or not visible(b) then return false end
-    if method=="GUI" then
-        if type(firesignal)~="function" then return false end
-        local ok,err=pcall(function() firesignal(b.Activated,nil,1) end)
-        if not ok then log("GUI INPUT ERROR | "..tostring(err)) end
-        return ok
-    end
-    local p=guiPoint(b); return tap(p.X,p.Y,method or (UIS.TouchEnabled and "TOUCH" or "VIM"))
+local function tapButton(b,method,verify)
+    if stopped or not gui.Parent then return false end
+    return Input.button(b,method or (UIS.TouchEnabled and "TOUCH" or "VIM"),function()
+        return not stopped and gui.Parent and (not verify or verify())
+    end,Pace.pause)
 end
 local function hotbar()
-    local root=pg:FindFirstChild("TroopsSelector",true); local buttons={}
+    local match=pg:FindFirstChild("Match")
+    local root=match and match:FindFirstChild("TroopsSelector",true);local buttons={}
+    if not root and match then
+        for _,n in ipairs(pg:GetDescendants()) do
+            if n.Name=="TroopsSelector" and visible(n) then
+                if root then return {} end
+                root=n
+            end
+        end
+    end
     if not root then return buttons end
-    for _,b in ipairs(root:GetDescendants()) do if b:IsA("GuiButton") and b.Name=="InteractiveButton" and onScreen(b) then buttons[#buttons+1]=b end end
-    if #buttons~=5 then return {} end
+    local total=0
+    for _,b in ipairs(root:GetDescendants()) do
+        if b:IsA("GuiButton") and b.Name=="InteractiveButton" then
+            total=total+1
+            if onScreen(b) then buttons[#buttons+1]=b end
+        end
+    end
+    if total~=#buttons or (total~=5 and total~=4) then return {} end
     -- Named slots remain stable when the hotbar wraps or changes orientation.
     local indexed={};local named=true
     for _,b in ipairs(buttons) do
@@ -210,7 +254,22 @@ local function hotbar()
         if not i or indexed[i] then named=false;break end
         indexed[i]=b
     end
-    if named then return indexed end
+    if named then
+        for _,name in ipairs(names) do if not indexed[slot[name]] then return {} end end
+        return indexed
+    end
+    if total~=5 then return {} end
+    if Input.small(workspace.CurrentCamera.ViewportSize) then
+        -- Reject a wrapped or overlapping anonymous row instead of guessing its slots.
+        local first=midpoint(buttons[1])
+        for i,b in ipairs(buttons) do
+            if math.abs(midpoint(b).Y-first.Y)>b.AbsoluteSize.Y*.4 then return {} end
+            for j=1,i-1 do
+                local other=buttons[j]
+                if math.abs(midpoint(other).X-midpoint(b).X)<(b.AbsoluteSize.X+other.AbsoluteSize.X)*.45 then return {} end
+            end
+        end
+    end
     local minx,maxx,miny,maxy=math.huge,-math.huge,math.huge,-math.huge
     for _,b in ipairs(buttons) do local p=midpoint(b);minx=math.min(minx,p.X);maxx=math.max(maxx,p.X);miny=math.min(miny,p.Y);maxy=math.max(maxy,p.Y) end
     local horizontal=maxx-minx>=maxy-miny
@@ -293,13 +352,11 @@ local function ensureSkip()
             local current,observed=autoSkip()
             if current~=b or observed~="RED" or not active() then skipNext=os.clock()+.25;return false end
             log("AUTOSKIP TRY | "..method.." | "..b:GetFullName())
-            local ok,err
-            if isGUI then
-                ok,err=pcall(function()
-                    if method=="GUI" then firesignal(b.Activated,nil,1) else firesignal(b.MouseButton1Click) end
-                end)
-            else ok=tapButton(b,method) end
-            if not ok then log("AUTOSKIP INPUT FAILED | "..method.." | "..tostring(err)) end
+            local ok=tapButton(b,method,function()
+                local target,color=autoSkip()
+                return active() and target==b and color=="RED"
+            end)
+            if not ok then skipNext=os.clock()+.4;return false end
             -- Do not monopolize input for 1.5 s. Allow replication before another toggle.
             if waitFor(.22,function() local _,s=autoSkip();return s=="GREEN" end) then
                 skipWasGreen=true;skipMethod=1;skipNext=os.clock()+1.0
@@ -564,7 +621,7 @@ local function inspect(a)
     return {root=r,button=b,level=lv,cost=price,priceSource=source}
 end
 local savedCamera
-local function aim(target,offset)
+local function aim(target,offset,clearPoint)
     local c=workspace.CurrentCamera; if not c then return end
     if not savedCamera or savedCamera.c~=c then savedCamera={c=c,kind=c.CameraType,frame=c.CFrame,subject=c.CameraSubject} end
     local desired=CFrame.lookAt(target+offset,target)
@@ -585,6 +642,30 @@ local function aim(target,offset)
     end
     local p,on=c:WorldToViewportPoint(target)
     local v=c.ViewportSize
+    if clearPoint and on and not Input.world(c,Vector2.new(math.floor(p.X+.5),math.floor(p.Y+.5))) then
+        -- Translate the view parallel to itself, preserving depth and the world
+        -- target. Measure pixel scale from the actual camera, including its FOV.
+        local right,up=desired.RightVector,desired.UpVector
+        local dx=c:WorldToViewportPoint(target+right).X-p.X
+        local dy=p.Y-c:WorldToViewportPoint(target+up).Y
+        if dx<=.01 or dy<=.01 then Input.block("projection unavailable");return end
+        local nextPoint
+        for _,k in ipairs({{.5,.58},{.44,.55},{.56,.55},{.5,.64},{.425,.64},{.575,.64},
+            {.41,.47},{.59,.47},{.5,.70},{.405,.7},{.595,.7}}) do
+            local q=Vector2.new(math.floor(k[1]*v.X+.5),math.floor(k[2]*v.Y+.5))
+            if Input.world(c,q) then nextPoint=q;break end
+        end
+        if not nextPoint then Input.block("no free world point");return end
+        local delta=right*((p.X-nextPoint.X)/dx)+up*((nextPoint.Y-p.Y)/dy)
+        c.CFrame=CFrame.lookAt(target+offset+delta,target+delta)
+        Pace.pause(.045,.09)
+        if c~=workspace.CurrentCamera or c.ViewportSize~=v then Input.block("viewport changed");return end
+        p,on=c:WorldToViewportPoint(target)
+        if not on or math.abs(p.X-nextPoint.X)>.6 or math.abs(p.Y-nextPoint.Y)>.6
+            or not Input.world(c,Vector2.new(math.floor(p.X+.5),math.floor(p.Y+.5))) then
+            Input.block("reprojected point covered");return
+        end
+    end
     if on and p.X>2 and p.Y>2 and p.X<v.X-2 and p.Y<v.Y-2 then return p,c end
 end
 local function restoreCamera()
@@ -623,7 +704,10 @@ local function clearPreview()
         if liveName~=n or not active() then return false end
         local b=hotbar()[slot[n]]; if not b then return false end
         log("DESELECT | "..n.." | "..method)
-        if tapButton(b,method) and waitFor(1.4,function() return preview()==nil end) then return true end
+        if tapButton(b,method,function()
+            local current,identity=preview()
+            return active() and current==live and identity==n and hotbar()[slot[n]]==b
+        end) and waitFor(1.4,function() return preview()==nil end) then return true end
     end
     return false
 end
@@ -637,10 +721,12 @@ local function selectPreview(a)
         if model and n==a.Name then return model end
         if model then return nil,"unexpected preview: "..tostring(n) end
         local b=hotbar()[slot[a.Name]]
-        if not b then return nil,"5 hotbar buttons not ready" end
+        if not b then Input.block("waiting for mapped hotbar");return nil,"hotbar not ready" end
         local p=guiPoint(b)
         log(string.format("SELECT %s | slot=%d | %s | %.0f,%.0f | %s",a.Key,slot[a.Name],method,p.X,p.Y,b:GetFullName()))
-        if tapButton(b,method) then
+        if tapButton(b,method,function()
+            return active() and not preview() and hotbar()[slot[a.Name]]==b
+        end) then
             local picked,pickedName=waitFor(1.2,preview)
             if picked then
                 if pickedName~=a.Name then
@@ -701,15 +787,20 @@ function Exact.rotate(a)
         if angle and angle<=Exact.angle then return true end
         if turn==4 or not angle or not active() then return false,"rotation unconfirmed: "..detail end
         local buttons={}
-        for _,b in ipairs(pg:GetDescendants()) do
+        local match=pg:FindFirstChild("Match")
+        if not match or not Input.ready() then return false,"placement controls not ready" end
+        for _,b in ipairs(match:GetDescendants()) do
             if b:IsA("GuiButton") and visible(b) and onScreen(b) then
                 local k=norm(b.Name);local text=norm(txt(b))
-                if k=="rotate" or k=="rotatebutton" or k=="rotationbutton" or text=="rotate" then buttons[#buttons+1]=b end
+                if k=="rotate" or k=="rotatebutton" or k=="rotationbutton" then buttons[#buttons+1]=b end
             end
         end
         local sent=false
-        if #buttons==1 then sent=tapButton(buttons[1],UIS.TouchEnabled and "TOUCH" or "VIM")
-        elseif #buttons==0 then
+        if #buttons==1 then
+            sent=tapButton(buttons[1],type(firesignal)=="function" and "GUI" or nil,function()
+                return active() and preview()==m and buttons[1]:IsDescendantOf(match)
+            end)
+        elseif #buttons==0 and not UIS.TouchEnabled and UIS.KeyboardEnabled and Input.ready() then
             sent=pcall(function() VIM:SendKeyEvent(true,Enum.KeyCode.R,false,game);task.wait(.06);VIM:SendKeyEvent(false,Enum.KeyCode.R,false,game) end)
             if not sent then pcall(function() VIM:SendKeyEvent(false,Enum.KeyCode.R,false,game) end) end
         end
@@ -728,11 +819,15 @@ function Exact.hover(a,c,x,y)
     x=math.floor(x+.5);y=math.floor(y+.5)
     -- Dynamic margin; never probe outside the live viewport.
     if x<v.X*.08 or x>v.X*.92 or y<v.Y*.08 or y>v.Y*.82 then return nil,"hover outside central viewport" end
+    local q=Vector2.new(x,y)
+    if not Input.world(c,q,inspectRoot()) then Input.block("placement area covered");return nil,"unsafe hover" end
     local pose=c.CFrame
     local ok=pcall(function() VIM:SendMouseMoveEvent(x,y,game) end)
     if not ok then return nil,"hover input unavailable" end
     Pace.pause(.05,.08)
-    if not active() or workspace.CurrentCamera~=c or c.ViewportSize~=v or (c.CFrame.Position-pose.Position).Magnitude>.05 or c.CFrame.LookVector:Dot(pose.LookVector)<.9999 then return nil,"camera or viewport changed" end
+    if not active() or not Input.world(c,q,inspectRoot()) or c.ViewportSize~=v or (c.CFrame.Position-pose.Position).Magnitude>.05 or c.CFrame.LookVector:Dot(pose.LookVector)<.9999 then
+        Input.block("hover changed");return nil,"camera or viewport changed"
+    end
     local ghost,n=preview(); if not ghost or n~=a.Name then return nil,"preview unavailable" end
     local p=pos(ghost); if not p then return nil,"preview position unavailable" end
     return p,nil,x,y
@@ -788,9 +883,11 @@ function Exact.commit(a,c,p)
     if not balance or balance<a.CostEstimate then return false,false,"cash changed before commit" end
     -- Keep the exact calibrated mouse coordinate; do not send a touch or another move.
     log("EXACT COMMIT | "..a.Key.." | VIM same cursor | "..x..","..y.." | "..detail)
+    if not Input.world(c,Vector2.new(x,y),inspectRoot()) or preview()~=ghost or not active() then
+        Input.block("placement no longer clear");return false,false,"waiting for free placement point"
+    end
     local ok,err=pcall(function()
         VIM:SendMouseButtonEvent(x,y,0,true,game,0)
-        Pace.pause(.065,.10)
         VIM:SendMouseButtonEvent(x,y,0,false,game,0)
     end)
     if not ok then
@@ -830,7 +927,7 @@ local function placeAttempt(a,attemptNo)
                 if not active() then return "STOP" end
                 if not pre then return "SELECT_RETRY",selectWhy end
                 -- GUI selection takes time; recompute projection after it completes.
-                p,c=aim(g,offset)
+                p,c=aim(g,offset,true)
                 hit=p and c and rayFrom(c,p,params)
                 local current,n=preview()
                 if not current or n~=a.Name then
@@ -979,6 +1076,7 @@ local function place(a)
     end
     log(string.format("PLACE CANDIDATE | %s | %d/6 | delta=%.2f,%.2f | close camera",a.Key,n,retryOffsets[n][1],retryOffsets[n][2]))
     local valid,reason=clearPlacementSite(a,candidate)
+    local priorBlocks=Input.blocked
     local state,why
     if valid then state,why=placeAttempt(candidate,n) else state,why="SELECT_RETRY",reason;log("SITE BLOCKED | "..a.Key.." | "..tostring(reason)) end
     if state=="OK" then
@@ -992,6 +1090,9 @@ local function place(a)
         return skipPlacement(a,"unresolved purchase; no additional click: "..tostring(why))
     end
     if state=="WAIT" then return state,why end
+    if Input.blocked~=priorBlocks or not Input.ready() then
+        return "SELECT_RETRY","waiting for safe viewport; same placement"
+    end
     placeFailures[a.Key]=n
     if n>=MAX_PLACE_CLICKS then return skipPlacement(a,"6 unsuccessful attempts: "..tostring(why)) end
     return "SELECT_RETRY",why
@@ -1151,16 +1252,6 @@ end
 -- Never reuse an open menu: its labels do not identify a particular copy.
 -- Check physical click targets against the current layout, including overlays.
 local Dismiss={nextSide=1}
-function Dismiss.free(q,button,root)
-    local ok,items=pcall(function() return pg:GetGuiObjectsAtPosition(q.X,q.Y) end)
-    if not ok or not items then return false end
-    for _,item in ipairs(items) do
-        if button and (item==button or item:IsDescendantOf(button)) then return true end
-        if item==root or item:IsDescendantOf(root) or item:IsA("GuiButton") or item:IsA("TextBox")
-            or item:IsA("ScrollingFrame") or item.Active then return false end
-    end
-    return button==nil
-end
 function Dismiss.button(root)
     local found
     for _,b in ipairs(root:GetDescendants()) do
@@ -1207,7 +1298,7 @@ function Dismiss.clearOfUnits(p,origin)
 end
 function Dismiss.safeRay(c,q,point,root)
     if not active() or preview() or inspectRoot()~=root or workspace.CurrentCamera~=c
-        or not Dismiss.free(q,nil,root) then return false end
+        or not Input.world(c,q,root) then return false end
     local ray=c:ViewportPointToRay(q.X,q.Y)
     local hit=workspace:Raycast(ray.Origin,ray.Direction*60)
     local folder=workspace:FindFirstChild("Troops")
@@ -1230,16 +1321,9 @@ function Dismiss.previous(a,root)
     local function closed() return not inspectRoot() end
     local b=Dismiss.button(root)
     if b and active() and not preview() and inspectRoot()==root then
-        local sent=false
-        if type(firesignal)=="function" then sent=tapButton(b,"GUI")
-        else
-            local p=guiPoint(b)
-            local q=Vector2.new(math.floor(p.X+.5),math.floor(p.Y+.5))
-            local function stillSafe()
-                return active() and not preview() and inspectRoot()==root and onScreen(b) and Dismiss.free(q,b,root)
-            end
-            if stillSafe() then sent=tap(q.X,q.Y,UIS.TouchEnabled and "TOUCH" or "VIM",stillSafe) end
-        end
+        local sent=tapButton(b,type(firesignal)=="function" and "GUI" or nil,function()
+            return active() and not preview() and inspectRoot()==root and Dismiss.button(root)==b
+        end)
         if sent and waitFor(.35,closed) then return true end
     end
     if closed() then return true end
@@ -1265,7 +1349,8 @@ function Dismiss.previous(a,root)
                 -- A narrow layout may cover the center with the menu. For each
                 -- alternate pixel check the actual ray, not the original center.
                 local span=math.min(c.ViewportSize.X,c.ViewportSize.Y)*.21
-                for _,d in ipairs({{0,0},{span,0},{-span,0},{0,span},{0,-span}}) do
+                for _,d in ipairs({{0,0},{0,span*.55},{span,0},{-span,0},{0,span},{0,-span},
+                    {span*.65,span*.6},{-span*.65,span*.6}}) do
                     local q=Vector2.new(math.floor(p.X+d[1]+.5),math.floor(p.Y+d[2]+.5))
                     local function stillSafe() return Dismiss.safeRay(c,q,hit.Position,root) end
                     if stillSafe() then
@@ -1371,7 +1456,7 @@ local function upgrade(a,utcPrice)
         local off=offsets[i]
         if not active() then return "STOP" end
         local transient,reason=selectionReady(a,m,lv); if transient then return transient,reason end
-        local p,c=aim(center,off)
+        local p,c=aim(center,off,true)
         local transient,reason=selectionReady(a,m,lv); if transient then return transient,reason end
         if p and c then
             local choices={}; local fallback; local geometric;local geoWhy="no eligible geometry"
@@ -1380,7 +1465,7 @@ local function upgrade(a,utcPrice)
             for _,candidate in ipairs(points) do
                 local q,on=c:WorldToViewportPoint(candidate.point)
                 q=Vector2.new(math.floor(q.X+.5),math.floor(q.Y+.5))
-                if on and q.X>3 and q.Y>3 and q.X<c.ViewportSize.X-3 and q.Y<c.ViewportSize.Y-3 then
+                if on and Input.world(c,q) then
                     local hit=rayFrom(c,q,params)
                     if selling then
                         if (not hit or hit.Instance:IsDescendantOf(m)) and not geometric and allCopiesPresent then
@@ -1409,7 +1494,17 @@ local function upgrade(a,utcPrice)
                 local method=(UIS.TouchEnabled and i%2==1) and "TOUCH" or "VIM"
                 clicks=clicks+1
                 log(string.format("INSPECT CLICK | %s | view=%d | %s | %s | ray=%s | %.0f,%.0f",a.Key,i,method,choice.name,choice.ray,choice.p.X,choice.p.Y))
-                local ok=tap(choice.p.X,choice.p.Y,method)
+                local frame=c.CFrame
+                local ok=tap(choice.p.X,choice.p.Y,method,function()
+                    if c.CFrame~=frame or preview() or inspectRoot() or selectionReady(a,m,lv) then return false end
+                    local hit=rayFrom(c,choice.p,params)
+                    if hit and not hit.Instance:IsDescendantOf(m) then return false end
+                    if choice==geometric then
+                        local parts,other=inspectGeometry(m)
+                        return isolatedVisualRay(c,choice.p,parts,other,a)~=nil
+                    end
+                    return hit~=nil or choice==fallback
+                end)
                 if ok then
                     local interrupted,interruptReason
                     state=waitFor(1.15,function()
@@ -1479,13 +1574,35 @@ local function upgrade(a,utcPrice)
     local attempt=(upgradeAttempts[attemptKey] or 0)+1
     local method=type(firesignal)=="function" and "GUI" or (UIS.TouchEnabled and "TOUCH" or "VIM")
     if not selling then
-        upgradeAttempts[attemptKey]=attempt
         local modes=UIS.TouchEnabled and {"TOUCH","VIM"} or {"VIM","TOUCH"}
         if type(firesignal)=="function" then
             table.insert(modes,1,"GUI")
             if a.Key=="T6" and fresh.button.MouseButton1Click then table.insert(modes,2,"CLICK") end
         end
         method=modes[(attempt-1)%#modes+1]
+        -- An overlay over Upgrade is not a failed purchase. Leave the verified
+        -- menu open and observe it without cycling Close / Select / Upgrade.
+        local cam=workspace.CurrentCamera
+        local viewport=cam and cam.ViewportSize
+        while not Input.point(fresh.button,method) do
+            if not active() then return "STOP" end
+            Input.block("waiting for clear Upgrade on "..a.Key)
+            task.wait(.12)
+            if not active() then return "STOP" end
+            if not cam or cam~=workspace.CurrentCamera or cam.ViewportSize~=viewport
+                or not Input.ready() or inspectRoot()~=fresh.root or preview() then
+                return "SELECT_RETRY","layout changed while waiting for Upgrade"
+            end
+            local transient,reason=selectionReady(a,m,lv);if transient then return transient,reason end
+            local check=inspect(a)
+            if not check or check.button~=fresh.button or check.level~=lv or check.cost~=fresh.cost then
+                return "SELECT_RETRY","menu changed while waiting for Upgrade"
+            end
+            local live=cash()
+            if not live or live<check.cost then return "WAIT","cash changed before upgrade" end
+            if utcPrice and (os.clock()>=utcPrice.expires or live>=utcPrice.cost) then return "WAIT","return to T7 before farm purchase" end
+        end
+        upgradeAttempts[attemptKey]=attempt
     end
     log((selling and "SELL INPUT | " or "UPGRADE INPUT | ")..a.Key.." | "..method.." | balance="..tostring(cash()).." | "..fresh.button:GetFullName())
     if selling then
@@ -1495,15 +1612,19 @@ local function upgrade(a,utcPrice)
     end
     local sent
     local startCash=cash()
-    if method=="GUI" or method=="CLICK" then
-        -- One button event per attempt, followed by confirmation on the bound model.
-        local ok,err=pcall(function()
-            if method=="CLICK" then firesignal(fresh.button.MouseButton1Click)
-            else firesignal(fresh.button.Activated,nil,1) end
-        end)
-        sent=ok
-        if not ok then log("UPGRADE GUI ERROR | "..tostring(err)) end
-    else sent=tapButton(fresh.button,method) end
+    local blocked=Input.blocked
+    sent=tapButton(fresh.button,method,function()
+        if not active() or preview() or selectionReady(a,m,lv) then return false end
+        local current=inspect(a)
+        local balance=cash()
+        return current and current.root==fresh.root and current.button==fresh.button
+            and current.level==lv and current.cost==fresh.cost and balance and balance>=fresh.cost
+            and (not utcPrice or (os.clock()<utcPrice.expires and balance<utcPrice.cost))
+    end)
+    if not sent and Input.blocked~=blocked then
+        if selling then salePending[a.Key]=nil else upgradeAttempts[attemptKey]=attempt-1 end
+        return "SELECT_RETRY","button covered or changed; no purchase input"
+    end
     if selling then
         if not sent then log("SELL INPUT UNCERTAIN | "..a.Key.." | no repeat") end
         if waitFor(4,function() return observeSale(a) end) then return "OK","sale observed" end
@@ -1610,7 +1731,7 @@ local function runRound()
     panel.Size=UDim2.fromOffset(248,60);for _,b in pairs(slotButtons) do b.Visible=false end;start.Visible=false;copy.Visible=false;toggle.Visible=false;stop.Position=UDim2.fromOffset(127,30);stop.Size=UDim2.fromOffset(115,24);status.Size=UDim2.fromOffset(117,32)
     Pace.slowUntil=0
     Dismiss.nextSide=1
-    log("ROUND "..roundCount.." | "..#actions.." actions | MENU RECOVERY + UTC PRIORITY")
+    log("ROUND "..roundCount.." | "..#actions.." actions | SMALL WINDOW + UTC PRIORITY")
     resetSkip()
     local pending,nextTry,lastReason={},{},{}
     local previous,tail,previousUTC={},{},{}
@@ -1941,6 +2062,11 @@ local function runRound()
         return true
     end
     while active() do
+        layout()
+        if not Input.ready() then
+            Input.block("waiting for focus, closed chat/menu or stable window")
+            task.wait(.1);continue
+        end
         ensureSkip()
         if not active() then break end
         auditFarms(false)
@@ -2018,13 +2144,13 @@ local function armFarm(source)
     if running or armed then return end
     if not validSlots() then log("Set four DISTINCT slots matching equipped units");return end
     if type(writefile)=="function" then pcall(writefile,file,HttpService:JSONEncode(slot)) end
-    stopped=false;armed=true;log(source.." | waiting for empty Troops, cash HUD and 5 hotbar buttons")
+    stopped=false;armed=true;log(source.." | waiting for empty Troops, cash HUD and mapped slots")
 end
 start.Activated:Connect(function() armFarm("ARMED") end)
 stop.Activated:Connect(function() stopped=true;armed=false;replayEnabled=false;toggle.Text="REPLAY: OFF";restoreCamera();log("STOPPED") end)
 local resultPressed=false
 local replayLastAt=0; local replayAttempts=0; local replayMissingAt=0
-log("READY NORTHPOLE v39 | MENU RECOVERY + UTC PRIORITY | ROUND BIND | NO AUTOEXECUTE")
+log("READY NORTHPOLE v40 | SMALL WINDOW + UTC PRIORITY | ROUND BIND | NO AUTOEXECUTE")
 if validSlots() then
     armFarm("AUTO ARMED")
 else
@@ -2032,19 +2158,21 @@ else
 end
 local lastReadyInfo=0
 while gui.Parent do
-    local cam=workspace.CurrentCamera;if cam then scale.Scale=math.min(1,cam.ViewportSize.Y/650,cam.ViewportSize.X*.22/248) end
+    local cam=workspace.CurrentCamera;layout()
     if not running and not stopped then
         local b,result=resultButton()
         if result then
             if replayEnabled then
-                if b and replayAttempts<3 and (not resultPressed or (os.clock()-replayLastAt>=10 and not transitionBusy())) then
+                if b and replayAttempts<3 and Input.ready() and os.clock()>=replayLastAt and (not resultPressed or (os.clock()-replayLastAt>=10 and not transitionBusy())) then
                     queueNext()
-                    replayAttempts=replayAttempts+1;resultPressed=true;replayLastAt=os.clock()
-                    local method=(replayAttempts==1 and type(firesignal)=="function") and "GUI" or (UIS.TouchEnabled and "TOUCH" or "VIM")
-                    if replayAttempts==3 then method=UIS.TouchEnabled and "VIM" or "TOUCH" end
-                    log("PLAY AGAIN | match ended | attempt="..replayAttempts.." | "..method)
-                    if not tapButton(b,method) then log("PLAY AGAIN | input failed; retry after cooldown") end
-                    armed=true
+                    local method=(replayAttempts==0 and type(firesignal)=="function") and "GUI" or (UIS.TouchEnabled and "TOUCH" or "VIM")
+                    if tapButton(b,method,function() return replayEnabled and resultButton()==b end) then
+                        replayAttempts=replayAttempts+1;resultPressed=true;replayLastAt=os.clock()
+                        log("PLAY AGAIN | match ended | attempt="..replayAttempts.." | "..method)
+                        armed=true
+                    else
+                        replayLastAt=os.clock()+.4
+                    end
                 elseif not b and os.clock()-replayMissingAt>=5 then
                     replayMissingAt=os.clock();log("REPLAY WAIT | result visible; Play Again not uniquely available")
                 end
@@ -2053,13 +2181,13 @@ while gui.Parent do
             if armed then
                 local money=cash();local buttons=hotbar();local folder=workspace:FindFirstChild("Troops")
                 local count=folder and #folder:GetChildren() or 0
-                if money~=nil and folder and count==0 and #buttons==5 and not transitionBusy() then
+                if money~=nil and folder and count==0 and next(buttons) and Input.ready() then
                     resultPressed=false;replayAttempts=0;replayLastAt=0
                     log("AUTO START | empty field ready | cash="..tostring(money))
                     safeRound()
                 elseif os.clock()-lastReadyInfo>=5 then
                     lastReadyInfo=os.clock()
-                    log("AUTO WAIT | cash="..tostring(money).." | Troops="..tostring(folder~=nil).." | count="..count.." | hotbar="..#buttons.."/5 | viewport="..tostring(cam and cam.ViewportSize))
+                    log("AUTO WAIT | cash="..tostring(money).." | Troops="..tostring(folder~=nil).." | count="..count.." | slots="..tostring(next(buttons)~=nil).." | viewport="..tostring(cam and cam.ViewportSize))
                 end
             end
         end
@@ -2122,21 +2250,148 @@ local function guiPoint(b)
     return p
 end
 
-local function press(b,physical)
-    if not b or not b:IsA("GuiButton") or not visible(b) then return false end
-    if not physical and type(firesignal)=="function" then
-        local ok=pcall(firesignal,b.Activated,nil,1);if ok then return true end
+-- One input policy for the lobby, queue, match and result screen.
+-- All coordinates below are viewport-local. Never use desktop window offsets.
+local Input={blocked=0,focused=true,settle=0,lastInfo=-math.huge}
+local GS=game:GetService("GuiService")
+local focusLost,focusBack
+pcall(function()
+    if UIS.WindowFocused and UIS.WindowFocusReleased then
+        focusLost=UIS.WindowFocusReleased:Connect(function() Input.focused=false end)
+        focusBack=UIS.WindowFocused:Connect(function()
+            Input.focused=true;Input.settle=os.clock()+.25
+        end)
     end
-    if not VIM or not visible(b) then return false end
-    local p=guiPoint(b);local c=workspace.CurrentCamera
+end)
+function Input.block(why)
+    Input.blocked=Input.blocked+1
+    if os.clock()-Input.lastInfo>=3 then
+        Input.lastInfo=os.clock();log("INPUT WAIT | "..why)
+    end
+    return false
+end
+function Input.small(v)
+    return v.X>v.Y and (v.Y<=460 or (v.X<=820 and v.X>=1.45*v.Y)
+        or (UIS.TouchEnabled and math.abs(v.X/v.Y-1.94)<.10))
+end
+function Input.ready()
+    local c=workspace.CurrentCamera
     if not c then return false end
     local v=c.ViewportSize
-    if p.X<2 or p.Y<2 or p.X>v.X-2 or p.Y>v.Y-2 then return false end
-    local ok=pcall(function()
-        if UIS.TouchEnabled then VIM:SendTouchEvent(1,0,p.X,p.Y);task.wait(.12);VIM:SendTouchEvent(1,2,p.X,p.Y)
-        else VIM:SendMouseMoveEvent(p.X,p.Y,game);VIM:SendMouseButtonEvent(p.X,p.Y,0,true,game,0);task.wait(.10);VIM:SendMouseButtonEvent(p.X,p.Y,0,false,game,0) end
+    if Input.camera and (Input.camera~=c or v~=Input.size) then Input.settle=os.clock()+.24 end
+    Input.camera=c;Input.size=v
+    if not Input.focused or v.X<100 or v.Y<100 or os.clock()<Input.settle then return false end
+    local ok,busy=pcall(function()
+        return GS.MenuIsOpen or (UIS.GetFocusedTextBox and UIS:GetFocusedTextBox()~=nil)
     end)
+    return ok and not busy and not transitionBusy()
+end
+function Input.inside(q,v)
+    return q.X>=3 and q.Y>=3 and q.X<=v.X-3 and q.Y<=v.Y-3
+end
+function Input.physical(q,v)
+    if not Input.inside(q,v) then return false end
+    if not Input.small(v) then return true end
+    -- Reserve the mobile controls even when the host draws them outside PlayerGui.
+    local x,y=q.X/v.X,q.Y/v.Y
+    if x<.095 or x>.975 or q.Y<math.min(10,.03*v.Y) or y>.975 then return false end
+    -- Normalized circles/capsule with padding. The clear corner between
+    -- Settings and Jump can contain part of the actual Upgrade control.
+    local function inside(cx,cy,rx,ry)
+        local dx,dy=(x-cx)/rx,(y-cy)/ry
+        return dx*dx+dy*dy<=1
+    end
+    if inside(.14,.238,.095,.18) or inside(math.clamp(x,.33,.514),.239,.096,.18)
+        or inside(.875,.231,.093,.176) or inside(.24,.607,.15,.289)
+        or inside(.783,.605,.15,.289) then return false end
+    if x>=.855 and y>=.72 then return false end
+    return true
+end
+local function hitStack(x,y) return G:GetGuiObjectsAtPosition(x,y) end
+function Input.hit(q,b,root)
+    local ok,items=pcall(hitStack,q.X,q.Y)
+    if not ok or type(items)~="table" then return false end
+    for _,item in ipairs(items) do
+        if visible(item) then
+            if b and item==b then return true end
+            if b and item:IsDescendantOf(b) then
+                -- A decorative label can belong to the button. A different
+                -- nested control must never become its click target.
+                local node=item
+                while node and node~=b do
+                    if node:IsA("GuiButton") or node:IsA("TextBox") or node:IsA("ScrollingFrame") then return false end
+                    node=node.Parent
+                end
+            elseif item:IsA("GuiButton") or item:IsA("TextBox") or item:IsA("ScrollingFrame")
+                or item.Active or (root and (item==root or item:IsDescendantOf(root))) then return false end
+        end
+    end
+    return b==nil
+end
+function Input.world(c,q,root)
+    if not Input.ready() or workspace.CurrentCamera~=c then return false end
+    local v=c.ViewportSize
+    if not Input.physical(q,v) then return false end
+    if Input.small(v) or (UIS.TouchEnabled and v.X>v.Y) then
+        local x,y=q.X/v.X,q.Y/v.Y
+        if x<.39 or x>.61 or y<.435 or y>.73 then return false end
+    end
+    return Input.hit(q,nil,root)
+end
+local function enabledButton(b)
+    return b and b:IsA("GuiButton") and visible(b) and b.Active~=false
+        and b.Interactable~=false and b.AbsoluteSize.X>2 and b.AbsoluteSize.Y>2
+end
+local samples={{0,0},{.26,0},{-.26,0},{0,.26},{0,-.26},{.26,.26},{-.26,.26},{.26,-.26},{-.26,-.26},
+    {.37,.37},{-.37,.37},{.37,-.37},{-.37,-.37},{.37,0},{-.37,0},{0,.37},{0,-.37}}
+function Input.point(b,method)
+    if not Input.ready() or not enabledButton(b) then return end
+    local c=workspace.CurrentCamera;local v=c.ViewportSize
+    local center,size=guiPoint(b),b.AbsoluteSize
+    local gui=method=="GUI" or method=="CLICK"
+    for _,d in ipairs(samples) do
+        local pt=Vector2.new(math.floor(center.X+size.X*d[1]+.5),math.floor(center.Y+size.Y*d[2]+.5))
+        if math.abs(pt.X-center.X)<=size.X*.5-1 and math.abs(pt.Y-center.Y)<=size.Y*.5-1
+            and Input.inside(pt,v) and (gui or Input.physical(pt,v)) and Input.hit(pt,b) then return pt end
+    end
+end
+function Input.button(b,method,canPress,pause)
+    local q=Input.point(b,method)
+    if not q then return Input.block("covered or unsafe control "..(b and b.Name or "?")) end
+    local c=workspace.CurrentCamera;local v=c.ViewportSize
+    local center,size=guiPoint(b),b.AbsoluteSize
+    local gui=method=="GUI" or method=="CLICK"
+    local function valid()
+        return Input.ready() and c==workspace.CurrentCamera and c.ViewportSize==v and enabledButton(b)
+            and b.AbsoluteSize==size and guiPoint(b)==center and Input.hit(q,b)
+            and (not canPress or canPress())
+    end
+    if not valid() then return Input.block("control changed") end
+    if gui then
+        if type(firesignal)~="function" then return false end
+        local ok=pcall(function()
+            if method=="CLICK" then firesignal(b.MouseButton1Click) else firesignal(b.Activated,nil,1) end
+        end)
+        return ok
+    end
+    if not VIM then return false end
+    local touch=method=="TOUCH"
+    if not touch then
+        if not pcall(function() VIM:SendMouseMoveEvent(q.X,q.Y,game) end) then return false end
+        pause(.02,.04)
+    end
+    if not valid() then return Input.block("layout changed before press") end
+    -- Do not yield with a physical button held while an overlay can appear.
+    local ok=pcall(function()
+        if touch then VIM:SendTouchEvent(1,0,q.X,q.Y);VIM:SendTouchEvent(1,2,q.X,q.Y)
+        else VIM:SendMouseButtonEvent(q.X,q.Y,0,true,game,0);VIM:SendMouseButtonEvent(q.X,q.Y,0,false,game,0) end
+    end)
+    if ok then pause(touch and .07 or .06,touch and .12 or .10) end
     return ok
+end
+local function press(b,physical,verified)
+    local method=not physical and type(firesignal)=="function" and "GUI" or (UIS.TouchEnabled and "TOUCH" or "VIM")
+    return Input.button(b,method,verified,function(t) task.wait(t) end)
 end
 
 local function main()
@@ -2149,7 +2404,14 @@ local function main()
             local b=G
             for _,n in ipairs({"Lobby","GameModes","Modes","Legacy","Card","PlayButton"}) do b=b and b:FindFirstChild(n) end
             if attempt%2==0 and b and b:IsA("GuiButton") then
-                log("LEGACY PLAY BUTTON | attempt "..attempt);press(b)
+                log("LEGACY PLAY BUTTON | attempt "..attempt)
+                press(b,false,function()
+                    local node=G
+                    for _,key in ipairs({"Lobby","GameModes","Modes","Legacy","Card","PlayButton"}) do
+                        node=node and node:FindFirstChild(key)
+                    end
+                    return game.PlaceId==MAIN_ID and node==b
+                end)
             else
                 log("LEGACY TELEPORT | attempt "..attempt)
                 local ok,err=pcall(function() TS:Teleport(LEGACY_ID,P) end)
@@ -2174,9 +2436,11 @@ local function startButton()
     for _,b in ipairs(q:GetDescendants()) do
         if b:IsA("GuiButton") and visible(b) then
             local name=norm(b.Name);local hit=name=="start" or name=="startbutton" or name=="startgame" or name=="startgamebutton"
-            if b:IsA("TextButton") and norm(b.Text)=="start" then hit=true end
-            for _,n in ipairs(b:GetDescendants()) do
-                if n:IsA("TextLabel") and visible(n) and norm(n.Text)=="start" then hit=true end
+            if name=="button" or name=="imagebutton" or name=="textbutton" or name=="interactivebutton" then
+                if b:IsA("TextButton") and norm(b.Text)=="start" then hit=true end
+                for _,n in ipairs(b:GetDescendants()) do
+                    if n:IsA("TextLabel") and visible(n) and norm(n.Text)=="start" then hit=true end
+                end
             end
             if hit then found[#found+1]=b end
         end
@@ -2223,9 +2487,13 @@ local function solo()
                     if n==1 and nearArea(h,v.a) then
                         local b=startButton()
                         if b and (not clickedAt or (clicks<2 and os.clock()-clickedAt>=8)) and count(v.l)==1 then
-                            clicks=clicks+1;clickedAt=os.clock();untilAt=clickedAt+12
-                            log("NORTHPOLE START | SOLO count=1 | attempt "..clicks)
-                            press(b,clicks>1)
+                            if press(b,clicks>0,function()
+                                return game.PlaceId==LEGACY_ID and startButton()==b and count(v.l)==1
+                                    and getRoot()==H and nearArea(H,v.a)
+                            end) then
+                                clicks=clicks+1;clickedAt=os.clock();untilAt=clickedAt+12
+                                log("NORTHPOLE START | SOLO count=1 | attempt "..clicks)
+                            end
                         end
                     end
                     task.wait(.10)
@@ -2246,10 +2514,12 @@ local ok,err=xpcall(function()
     elseif place==LEGACY_ID then solo()
     else
         log("MATCH | recorded place "..MATCH_ID.." | verify NorthPole map and saved slots")
-        return assert(loadstring(FARM))(queueNext,transitionBusy)
+        return assert(loadstring(FARM))(queueNext,transitionBusy,Input)
     end
 end,(debug and debug.traceback) or tostring)
 c1:Disconnect();c2:Disconnect()
+if focusLost then focusLost:Disconnect() end
+if focusBack then focusBack:Disconnect() end
 if env.__LegacyWorldV27Route==key then env.__LegacyWorldV27Route=nil end
 if not ok then warn("[ROUTE] ERROR | "..tostring(err)) end
 ]========]
